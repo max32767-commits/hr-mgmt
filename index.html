@@ -102,6 +102,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <style>
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.grp{margin-bottom:16px}
+.grp h3{font-size:14px;font-weight:900;color:var(--purple);margin:0 0 8px 4px}
 .card{position:relative;background:#fff;border:2px solid transparent;border-radius:18px;padding:16px 14px;text-align:center;box-shadow:0 4px 12px rgba(91,75,196,.12);transition:transform .12s,border-color .12s,background .12s}
 .card:hover{transform:translateY(-3px);border-color:#c9c0fa}
 .card:active{transform:scale(.97)}
@@ -291,7 +293,7 @@ const C=[
 ["os3","OS",4,"규정","법무관리","규정 제·개정안을 작성하고 심의 절차를 진행할 수 있다"],
 ["os1","OS",5,"ESG","기관 고유 업무","ESG 경영 과제를 관리하고 실적을 정리할 수 있다"],
 ["di1","DI",3,"정보시스템","IT시스템관리 · 응용SW 운영관리","업무용 정보시스템을 운영하고 개선 요구를 반영할 수 있다"],
-["di2","DI",3,"인프라","IT시스템관리 · HW·NW 운영관리","서버와 네트워크 같은 인프라를 운영하고 장애에 대응할 수 있다"],
+["di2","DI",3,"전산인프라","IT시스템관리 · HW·NW 운영관리","서버와 네트워크 같은 인프라를 운영하고 장애에 대응할 수 있다"],
 ["di4","DI",3,"개인정보보호","개인정보보호관리·운영 · 개인정보보호 운영","개인정보 처리 현황을 관리하고 보호 조치를 적용할 수 있다"],
 ["di3","DI",3,"정보보안","정보보호관리·운영 · 시스템·네트워크 보안 운영","정보보안 정책을 운영하고 보안 점검에 대응할 수 있다"],
 ["au2","AU",5,"청렴","기관 고유 업무","청렴·반부패 제도를 운영하고 신고 사건을 처리할 수 있다"],
@@ -300,8 +302,6 @@ const C=[
 ];
 const CARD={};C.forEach(c=>CARD[c[0]]={id:c[0],f:c[1],g:c[2],name:c[3],ncs:c[4],can:c[5]});
 const byField=f=>C.filter(c=>c[1]===f).map(c=>CARD[c[0]]);
-// 화면에 보여줄 때는 업무 이름 가나다순
-const GANADA=C.slice().sort((a,b)=>a[3].localeCompare(b[3],"ko"));
 const SCALE=["배우는 중","도움 받으면 가능","혼자 가능","능숙함","가르칠 수 있음"];
 
 // 장면: 선택지 = [분야, 홀랜드 유형(추정), 문장]. 분야마다 8번씩 나옵니다. t: 성장 방향(0 관리, 1 전문)
@@ -340,15 +340,16 @@ function deck(){$("deckN").textContent="선택한 업무 "+picked.size+"개"}
 
 
 // STAGE 1
-function renderExp(){prog("STAGE 1",8,"1 / 3");const box=$("expList");box.textContent="";const grid=el("div","cards");
- GANADA.forEach(c=>{const b=el("button","card");b.type="button";b.setAttribute("aria-pressed",picked.has(c[0])?"true":"false");b.append(el("b","",c[3]));
-  b.addEventListener("click",()=>{if(picked.has(c[0])){picked.delete(c[0]);delete rate[c[0]]}else picked.add(c[0]);b.setAttribute("aria-pressed",picked.has(c[0])?"true":"false");expCount()});grid.append(b)});
- box.append(grid);expCount()}
+function renderExp(){prog("STAGE 1",8,"1 / 3");const box=$("expList");box.textContent="";
+ ORDER.forEach(k=>{const w=el("div","grp");w.append(el("h3","",F[k].name));const grid=el("div","cards");
+  C.filter(c=>c[1]===k).forEach(c=>{const b=el("button","card");b.type="button";b.setAttribute("aria-pressed",picked.has(c[0])?"true":"false");b.append(el("b","",c[3]));
+   b.addEventListener("click",()=>{if(picked.has(c[0])){picked.delete(c[0]);delete rate[c[0]]}else picked.add(c[0]);b.setAttribute("aria-pressed",picked.has(c[0])?"true":"false");expCount()});grid.append(b)});
+  w.append(grid);box.append(w)});expCount()}
 function expCount(){$("expCount").textContent=picked.size?picked.size+"개 선택":"선택한 업무 없음";deck()}
 
 // STAGE 2
 function renderSkill(){prog("STAGE 2",36,"2 / 3");const box=$("skillList");box.textContent="";
- GANADA.filter(c=>picked.has(c[0])).forEach(c=>{const it=el("div","item");it.append(el("b","",c[3]),el("p","",c[5]));const sc=el("div","scale");sc.setAttribute("role","radiogroup");sc.setAttribute("aria-label",c[3]);
+ C.filter(c=>picked.has(c[0])).forEach(c=>{const it=el("div","item");it.append(el("b","",c[3]),el("p","",c[5]));const sc=el("div","scale");sc.setAttribute("role","radiogroup");sc.setAttribute("aria-label",c[3]);
   SCALE.forEach((lab,i)=>{const b=el("button");b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked",rate[c[0]]===i+1?"true":"false");b.append(el("i","","Lv."+(i+1)),document.createTextNode(lab));
    b.addEventListener("click",()=>{rate[c[0]]=i+1;sc.querySelectorAll("button").forEach((x,j)=>x.setAttribute("aria-checked",j===i?"true":"false"));skillCount()});sc.append(b)});
   it.append(sc);box.append(it)});skillCount()}
