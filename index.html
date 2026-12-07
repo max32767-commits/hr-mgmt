@@ -7,7 +7,7 @@
 <title>직무성향 테스트</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <style>
-/* 라벤더 하늘 배경 위에 둥근 흰 카드, 보라 주조 + 주황 알약 버튼, 고양이 마스코트 */
+/* 라벤더 하늘 배경 위에 둥근 흰 카드, 보라 주조 + 주황 알약 버튼 */
 :root{--ink:#2b2670;--muted:#6b679a;--line:#ddd8f7;--purple:#5b4bc4;--purple-d:#4335a8;--lav:#efecff;--orange:#ff9a1f;--orange-d:#f07c00;--card:#ffffff;
 --shadow:0 10px 28px rgba(91,75,196,.16);--r:22px;--font:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color-scheme:light}
 *{box-sizing:border-box}
@@ -41,7 +41,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .deck svg{width:20px;height:20px}
 /* 진행 줄 */
 .prog{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.prog .ava{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(91,75,196,.2);flex:none;overflow:hidden}
 .prog b{font-size:17px;font-weight:800;white-space:nowrap}
 .exp{flex:1;height:12px;border-radius:999px;background:#fff;overflow:hidden;box-shadow:inset 0 1px 3px rgba(91,75,196,.2)}
 .exp i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ffc35a,#ff8a00);transition:width .3s}
@@ -58,29 +57,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="cat" viewBox="0 0 240 260">
- <path d="M70 122C18 150 12 216 38 248c30-20 56-10 82-2 26-8 52-18 82 2 26-32 20-98-32-126z" fill="#5b4bc4"/>
- <path d="M120 150c-20 30-30 60-28 94 10 0 19 2 28 4 9-2 18-4 28-4 2-34-8-64-28-94z" fill="#4335a8"/>
- <path d="M165 216c40 0 46-40 30-52" stroke="#8a8798" stroke-width="14" fill="none" stroke-linecap="round"/>
- <ellipse cx="95" cy="243" rx="19" ry="10" fill="#7b7889"/><ellipse cx="145" cy="243" rx="19" ry="10" fill="#7b7889"/>
- <ellipse cx="120" cy="196" rx="52" ry="50" fill="#8a8798"/><ellipse cx="120" cy="208" rx="30" ry="32" fill="#bdbacb"/>
- <path d="M80 172C56 152 50 128 60 112" stroke="#8a8798" stroke-width="21" fill="none" stroke-linecap="round"/>
- <path d="M160 172c24-20 30-44 20-60" stroke="#8a8798" stroke-width="21" fill="none" stroke-linecap="round"/>
- <circle cx="60" cy="108" r="12" fill="#a19eaf"/><circle cx="180" cy="108" r="12" fill="#a19eaf"/>
- <path d="M60 64 68 10l42 30z" fill="#8a8798"/><path d="M180 64 172 10l-42 30z" fill="#8a8798"/>
- <path d="M72 50 75 26l22 16z" fill="#f7a1b5"/><path d="M168 50 165 26l-22 16z" fill="#f7a1b5"/>
- <ellipse cx="120" cy="90" rx="73" ry="62" fill="#8a8798"/>
- <path d="M120 31v18M104 35l4 15M136 35l-4 15M50 92h14M51 104h12M190 92h-14M189 104h-12" stroke="#6b6878" stroke-width="5" stroke-linecap="round"/>
- <ellipse cx="120" cy="113" rx="31" ry="20" fill="#c9c6d6"/>
- <circle cx="91" cy="88" r="17" fill="#2b2b38"/><circle cx="91" cy="88" r="14" fill="#7ed957"/><circle cx="91" cy="88" r="9" fill="#1c1c28"/><circle cx="86" cy="82" r="4.5" fill="#fff"/>
- <circle cx="149" cy="88" r="17" fill="#2b2b38"/><circle cx="149" cy="88" r="14" fill="#7ed957"/><circle cx="149" cy="88" r="9" fill="#1c1c28"/><circle cx="144" cy="82" r="4.5" fill="#fff"/>
- <ellipse cx="70" cy="110" rx="9" ry="5" fill="#f7a1b5" opacity=".6"/><ellipse cx="170" cy="110" rx="9" ry="5" fill="#f7a1b5" opacity=".6"/>
- <ellipse cx="120" cy="121" rx="6" ry="5" fill="#e9607e"/>
- <path d="M114 104h12l-6 7z" fill="#f58aa5"/><path d="M120 111q-7 9-14 2M120 111q7 9 14 2" stroke="#4a4756" stroke-width="2.5" fill="none" stroke-linecap="round"/>
- <path d="M78 140q42 25 84 0v13q-42 26-84 0z" fill="#4335a8"/>
- <circle cx="120" cy="167" r="15" fill="#ff9a1f" stroke="#ffd08a" stroke-width="3"/>
- <circle cx="120" cy="170" r="5" fill="#fff"/><circle cx="113" cy="163" r="2.4" fill="#fff"/><circle cx="120" cy="160" r="2.4" fill="#fff"/><circle cx="127" cy="163" r="2.4" fill="#fff"/>
-</symbol>
 <symbol id="cards" viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="15" rx="2.5" transform="rotate(-10 8 12)" fill="#b9aef5"/><rect x="9" y="4" width="11" height="15" rx="2.5" transform="rotate(8 15 12)" fill="#fff"/></symbol>
 <symbol id="crown" viewBox="0 0 64 40"><path d="M4 36 2 10l16 12L32 2l14 20 16-12-2 26z" fill="#ffc531" stroke="#f0a000" stroke-width="2" stroke-linejoin="round"/><circle cx="2" cy="9" r="3" fill="#ffc531"/><circle cx="32" cy="3" r="3" fill="#ffc531"/><circle cx="62" cy="9" r="3" fill="#ffc531"/></symbol>
 </svg>
@@ -90,16 +66,14 @@ button{font:inherit;color:inherit;cursor:pointer}
   <span class="pill deck hidden" id="deck"><svg><use href="#cards"/></svg><span id="deckN">직무 카드 0장</span></span>
   <button class="pill soft hidden" id="againBtn" type="button">↻ 다시하기</button>
 </div>
-<div class="prog hidden" id="prog"><span class="ava"><svg viewBox="44 12 152 152" width="46" height="46"><use href="#cat" width="240" height="260"/></svg></span><b id="progName"></b><span class="exp"><i id="progFill"></i></span><span id="progCount"></span></div>
+<div class="prog hidden" id="prog"><b id="progName"></b><span class="exp"><i id="progFill"></i></span><span id="progCount"></span></div>
 
 <style>
-#start .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:8px;align-items:center}
+#start .hero{padding:8px 4px 0}
 #start h1{font-size:clamp(40px,8vw,68px);font-weight:900;line-height:1.08;letter-spacing:-.02em;transform:rotate(-3deg);transform-origin:left;margin:10px 0 18px}
 #start h1 em{font-style:normal;display:block;color:#ff8a00;text-shadow:0 3px 0 #fff}
 #start h1 span{color:#3a2fa0;text-shadow:0 3px 0 #fff}
 #start .tag{font-size:18px;font-weight:700;margin:0 0 20px;max-width:20em}
-#start .mascot{width:100%;max-width:340px;justify-self:center;filter:drop-shadow(0 14px 18px rgba(91,75,196,.25));animation:bob 3s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-8px)}}
 .who{display:flex;flex-direction:column;gap:12px;max-width:22em}
 .who input{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;padding:13px 20px}
 .who input::placeholder{color:#a9a5cf;font-weight:500}
@@ -112,7 +86,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .groups div{background:rgba(255,255,255,.7);border-radius:16px;padding:10px 14px}
 .groups b{display:block;font-weight:800}
 .groups span{font-size:13px;color:var(--muted)}
-@media (max-width:640px){#start .hero{grid-template-columns:1fr}#start .mascot{max-width:200px;order:-1}.stages{grid-template-columns:1fr}}
+@media (max-width:640px){.stages{grid-template-columns:1fr}}
 </style>
 <section id="start" class="panel">
   <div class="hero">
@@ -125,7 +99,6 @@ button{font:inherit;color:inherit;cursor:pointer}
         <button class="pill go" type="submit">▶ 게임 시작하기 ›</button>
       </form>
     </div>
-    <svg class="mascot" viewBox="0 0 240 260" role="img" aria-label="보라색 망토를 두른 고양이"><use href="#cat"/></svg>
   </div>
   <ol class="stages">
     <li><b>STAGE 1 · 카드 모으기</b><span>1년 이상 해본 업무 카드를 집어요</span></li>
@@ -171,9 +144,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </section>
 
 <style>
-#quiz .scene{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:end}
-#quiz .think{position:relative;width:150px}
-#quiz .think::after{content:"?";position:absolute;right:6px;top:-6px;font-size:44px;font-weight:900;color:var(--purple);transform:rotate(12deg)}
+#quiz .scene{display:block}
 #quiz .bubble{border-radius:26px;margin-bottom:14px}
 .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .opt{display:flex;flex-direction:column;gap:12px;justify-content:space-between;align-items:center;text-align:center;background:#fff;border:2px solid transparent;border-radius:20px;padding:18px 14px 14px;box-shadow:0 6px 16px rgba(91,75,196,.14);font-weight:700;transition:transform .12s,border-color .12s}
@@ -183,11 +154,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .opt em{font-style:normal;background:var(--purple);color:#fff;border-radius:999px;padding:7px 20px;font-size:14px;width:100%;max-width:180px}
 .opt:hover em{background:var(--purple-d)}
 #backBtn{margin:14px 0 0;display:block}
-@media (max-width:640px){#quiz .scene{grid-template-columns:1fr}#quiz .think{display:none}.opts{grid-template-columns:1fr}}
+@media (max-width:640px){.opts{grid-template-columns:1fr}}
 </style>
 <section id="quiz" class="panel hidden">
   <div class="scene">
-    <div class="think"><svg viewBox="0 0 240 260" width="150"><use href="#cat"/></svg></div>
     <div>
       <div class="bubble"><span id="qText"></span></div>
       <div class="opts" id="opts"></div>
@@ -202,8 +172,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(520px) rotate(540deg);opacity:0}}
-.win{display:grid;grid-template-columns:200px 1fr 230px;gap:16px;align-items:center;position:relative}
-.win .cheer{width:200px;filter:drop-shadow(0 12px 16px rgba(91,75,196,.25))}
+.win{display:grid;grid-template-columns:1fr 250px;gap:16px;align-items:center;position:relative}
 .banner{text-align:center}
 .banner .crown{width:64px;height:40px;display:block;margin:0 auto -6px}
 .banner .ttl{display:inline-block;background:linear-gradient(180deg,#fffaf0,#ffe9c2);border:3px solid #ffc978;border-radius:26px;padding:10px 28px 14px;box-shadow:0 8px 20px rgba(255,154,31,.25)}
@@ -223,9 +192,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .box h3{font-size:16px;font-weight:900;margin-bottom:8px}
 .lv{background:linear-gradient(160deg,#6a59d6,#4335a8);color:#fff;position:relative;overflow:hidden;min-height:150px}
 .lv b{display:block;color:#ffc531;font-size:26px;font-weight:900}
-.lv strong{display:block;font-size:22px;font-weight:900;line-height:1.25;max-width:8em}
-.lv p{margin:8px 0 0;font-size:13px;opacity:.9;max-width:11em}
-.lv svg{position:absolute;right:-18px;bottom:-30px;width:130px;opacity:.95}
+.lv strong{display:block;font-size:22px;font-weight:900;line-height:1.25}
+.lv p{margin:8px 0 0;font-size:13px;opacity:.9}
 .rate{margin-top:14px}
 .rate .row{display:flex;align-items:center;gap:10px}
 .rate .exp{background:var(--lav)}
@@ -245,12 +213,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .more{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
 #copyMsg{font-size:13px;font-weight:700;color:var(--muted)}
-@media (max-width:860px){.win{grid-template-columns:1fr}.win .cheer{width:140px;margin:0 auto}.dash{grid-template-columns:1fr}.more{grid-template-columns:1fr}}
+@media (max-width:860px){.win{grid-template-columns:1fr}.dash{grid-template-columns:1fr}.more{grid-template-columns:1fr}}
 </style>
 <section id="result" class="panel hidden">
   <div class="confetti" id="confetti"></div>
   <div class="win">
-    <svg class="cheer" viewBox="0 0 240 260" aria-hidden="true"><use href="#cat"/></svg>
     <div class="banner">
       <svg class="crown"><use href="#crown"/></svg>
       <div class="ttl"><small id="rCode">당신은!</small><h2 id="rName"></h2></div>
@@ -261,7 +228,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
   <div class="dash">
     <div>
-      <div class="box lv"><b id="rLv"></b><strong id="rLvName"></strong><p id="rLvDesc"></p><svg viewBox="0 0 240 260" aria-hidden="true"><use href="#cat"/></svg></div>
+      <div class="box lv"><b id="rLv"></b><strong id="rLvName"></strong><p id="rLvDesc"></p></div>
       <div class="box rate"><h3>카드 수집률</h3><div class="row"><span class="exp"><i id="rRateFill"></i></span><strong id="rRate"></strong></div></div>
     </div>
     <div class="box"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px"><h3 style="margin:0">직무별 능력치</h3><span class="legend"><span><i style="background:#5b4bc4"></i>강점</span><span><i style="background:#ff9a1f"></i>성향</span></span></div><svg id="radar" viewBox="0 0 360 300" role="img" aria-label="8개 분야 강점과 성향 그래프"></svg></div>
