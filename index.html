@@ -102,9 +102,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <style>
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.grp{margin-bottom:16px}
-.grp h3{font-size:14px;font-weight:900;color:var(--purple);margin:0 0 8px 4px}
-.card{position:relative;background:#fff;border:2px solid transparent;border-radius:18px;padding:16px 14px;text-align:center;box-shadow:0 4px 12px rgba(91,75,196,.12);transition:transform .12s,border-color .12s,background .12s}
+.grp{padding:16px 0;border-top:2px solid #d3ccf5}
+.grp:first-child{border-top:0;padding-top:0}
+.card{position:relative;background:#fff;border:2px solid transparent;border-radius:18px;padding:16px 14px;text-align:center;box-shadow:0 4px 12px rgba(91,75,196,.12);transition:transform .12s}
 .card:hover{transform:translateY(-3px);border-color:#c9c0fa}
 .card:active{transform:scale(.97)}
 .card b{font-weight:800;font-size:15px}
@@ -341,7 +341,7 @@ function deck(){$("deckN").textContent="선택한 업무 "+picked.size+"개"}
 
 // STAGE 1
 function renderExp(){prog("STAGE 1",8,"1 / 3");const box=$("expList");box.textContent="";
- ORDER.forEach(k=>{const w=el("div","grp");w.append(el("h3","",F[k].name));const grid=el("div","cards");
+ ORDER.forEach(k=>{const w=el("div","grp");const grid=el("div","cards");
   C.filter(c=>c[1]===k).forEach(c=>{const b=el("button","card");b.type="button";b.setAttribute("aria-pressed",picked.has(c[0])?"true":"false");b.append(el("b","",c[3]));
    b.addEventListener("click",()=>{if(picked.has(c[0])){picked.delete(c[0]);delete rate[c[0]]}else picked.add(c[0]);b.setAttribute("aria-pressed",picked.has(c[0])?"true":"false");expCount()});grid.append(b)});
   w.append(grid);box.append(w)});expCount()}
