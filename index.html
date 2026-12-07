@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>직무성향 테스트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+/* 한 화면에 한 단계. 흰 캔버스, 사각 모서리, 1px 헤어라인, 네이비 주조 + 오렌지 포인트(선택 상태에만) */
+:root{--bg:#ffffff;--surface:#f4f4f7;--ink:#16162a;--muted:#5d5d73;--line:#d9d9e3;--navy:#373282;--navy-ink:#ffffff;--orange:#ED911A;
+--display:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--body:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121220;--surface:#1c1c2e;--ink:#ececf4;--muted:#a3a3b8;--line:#34344a;--navy:#8f8ae0;--navy-ink:#121220;--orange:#f2a544;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121220;--surface:#1c1c2e;--ink:#ececf4;--muted:#a3a3b8;--line:#34344a;--navy:#8f8ae0;--navy-ink:#121220;--orange:#f2a544;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;word-break:keep-all}
+main{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.hidden{display:none!important}
+.kicker{font-size:13px;color:var(--muted);letter-spacing:.04em}
+.primary{background:var(--navy);color:var(--navy-ink);border:0;padding:14px 28px;font-weight:600;font-size:16px}
+.primary:hover{filter:brightness(1.1)}
+.primary:disabled{opacity:.4;cursor:not-allowed;filter:none}
+.ghost{background:none;border:1px solid var(--line);padding:13px 22px}
+.ghost:hover{border-color:var(--navy)}
+.note{font-size:13px;color:var(--muted);margin-top:20px;max-width:46em}
+.msg{margin:0;font-size:14px;color:#c0392b;min-height:1.4em}
+.step h2{font-size:clamp(22px,4.4vw,30px);font-weight:400;line-height:1.35;margin:8px 0 10px}
+.step .lead{color:var(--muted);margin:0 0 24px;max-width:40em}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:2px;background:var(--line);margin:10px 0 28px}
+.bar i{display:block;height:100%;background:var(--navy);width:0;transition:width .25s}
+.foot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:14px 0;margin-top:28px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.foot span{font-size:14px;color:var(--muted)}
+.back{background:none;border:0;padding:8px 0;color:var(--muted);font-size:14px;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+#start h1{font-size:clamp(30px,6vw,44px);font-weight:300;line-height:1.2;margin:8px 0 16px}
+#start p{max-width:38em;margin:0 0 12px}
+.flow{margin:20px 0 4px;padding:0;list-style:none;counter-reset:f;border-top:1px solid var(--line)}
+.flow li{counter-increment:f;display:grid;grid-template-columns:2em 1fr;gap:4px;padding:10px 0;border-bottom:1px solid var(--line)}
+.flow li::before{content:counter(f);color:var(--muted);font-variant-numeric:tabular-nums}
+.flow b{font-weight:600}
+.flow span{color:var(--muted);font-size:14px}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);margin:24px 0 28px}
+.groups div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 14px}
+.groups b{display:block;font-weight:600}
+.groups span{font-size:13px;color:var(--muted)}
+.who{display:flex;flex-direction:column;gap:14px;max-width:26em}
+.who label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.who input[type=text]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:11px 12px;border-radius:0}
+.who .agree{flex-direction:row;align-items:flex-start;gap:10px;color:var(--ink)}
+.who .agree input{margin-top:5px}
+.who .primary{align-self:flex-start}
+</style>
+<section id="start">
+  <div class="kicker">STEPI 직무 카드 게임</div>
+  <h1>직무성향 테스트</h1>
+  <p>해본 일로 카드를 모으고, 카드마다 레벨을 매기고, 연구원에서 벌어지는 상황 16개를 골라 보세요. 8개 분야 가운데 지금 내 카드가 모인 분야와 마음이 가는 분야가 나옵니다.</p>
+  <ol class="flow">
+    <li><div><b>STAGE 1 · 카드 모으기</b> <span>1년 이상 해본 업무 카드를 집어요</span></div></li>
+    <li><div><b>STAGE 2 · 레벨 매기기</b> <span>모은 카드마다 Lv.1~5를 붙여요</span></div></li>
+    <li><div><b>STAGE 3 · 상황 선택</b> <span>18개 상황에서 끌리는 쪽을 골라요</span></div></li>
+  </ol>
+  <p class="note" style="margin-top:8px">10분쯤 걸려요. 정답도 오답도 없습니다.</p>
+  <div class="groups" id="groupList"></div>
+  <form id="who" class="who" novalidate>
+    <label for="fName">이름 <input id="fName" type="text" maxlength="40" autocomplete="name" required></label>
+    <p id="whoMsg" class="msg" role="alert"></p>
+    <button class="primary" type="submit">게임 시작</button>
+  </form>
+  <p class="note">내 경력을 가볍게 돌아보는 게임이에요. 이름과 게임 기록은 저장되어 담당자가 확인하며, 이 결과만으로 인사 배치나 평가를 정하지 않습니다.</p>
+</section>
+
+<style>
+.grp{border-top:1px solid var(--line);padding:16px 0 6px}
+.grp h3{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.card{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--bg);border:1px solid var(--line);padding:14px 14px}
+.card{transition:transform .12s,border-color .12s}
+.card:hover{border-color:var(--navy)}
+.card:active{transform:scale(.97)}
+.card[aria-pressed=true]{border-color:var(--orange);background:var(--surface)}
+.card b{font-weight:600;font-size:15px}
+.card[aria-pressed=true] b::after{content:" ✓";color:var(--orange)}
+.card small{font-size:12px;color:var(--muted)}
+</style>
+<section id="exp" class="step hidden">
+  <div class="top"><span>STAGE 1 · 카드 모으기</span><span>1 / 3</span></div>
+  <div class="bar"><i style="width:8%"></i></div>
+  <h2>1년 이상 해본 업무 카드를 전부 집어 보세요</h2>
+  <p class="lead">지금 담당이 아니어도 괜찮아요. 집을 카드가 없으면 그냥 넘어가도 됩니다.</p>
+  <div id="expList"></div>
+  <div class="foot"><button class="primary" id="expNext" type="button">다음</button><span id="expCount"></span><button class="back" id="expBack" type="button">처음으로</button></div>
+</section>
+
+<style>
+.item{border-top:1px solid var(--line);padding:16px 0}
+.item b{display:block;font-weight:600}
+.item p{margin:2px 0 10px;color:var(--muted);font-size:15px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line)}
+.scale button{background:var(--bg);border:0;border-right:1px solid var(--line);padding:10px 4px;font-size:13px;line-height:1.3}
+.scale button:last-child{border-right:0}
+.scale button:hover{background:var(--surface)}
+.scale button{transition:background .12s}
+.scale button[aria-checked=true]{background:var(--navy);color:var(--navy-ink)}
+.scale i{display:block;font-style:normal;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+<section id="skill" class="step hidden">
+  <div class="top"><span>STAGE 2 · 레벨 매기기</span><span>2 / 3</span></div>
+  <div class="bar"><i style="width:36%"></i></div>
+  <h2>모은 카드에 레벨을 붙여 주세요</h2>
+  <p class="lead">카드에 적힌 일을 혼자서 얼마나 해낼 수 있는지 솔직하게 골라 주세요.</p>
+  <div id="skillList"></div>
+  <div class="foot"><button class="primary" id="skillNext" type="button" disabled>다음</button><span id="skillCount"></span><button class="back" id="skillBack" type="button">카드 다시 고르기</button></div>
+</section>
+
+<style>
+#qText{font-size:clamp(22px,4.4vw,30px);font-weight:400;line-height:1.35;margin-bottom:28px;min-height:2.7em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--bg);border:1px solid var(--line);padding:16px 18px;width:100%}
+.opt:hover{border-color:var(--navy);background:var(--surface)}
+.opt.sel{border-color:var(--orange);background:var(--surface)}
+.opt kbd{font:inherit;font-size:13px;color:var(--muted);min-width:1.2em;font-variant-numeric:tabular-nums}
+#backBtn{margin-top:24px}
+</style>
+<section id="quiz" class="hidden">
+  <div class="top"><span id="qKind"></span><span id="qCount"></span></div>
+  <div class="bar"><i id="barFill"></i></div>
+  <h2 id="qText"></h2>
+  <div class="opts" id="opts"></div>
+  <button class="back" id="backBtn" type="button">이전 상황으로</button>
+</section>
+
+<style>
+#result h2{font-size:clamp(26px,5.2vw,38px);font-weight:300;line-height:1.25;margin:6px 0 6px}
+#rSub{color:var(--muted);margin:0 0 16px}
+#rDesc{margin:0 0 20px}
+.sec{border-top:1px solid var(--line);padding:22px 0}
+.sec h3{font-size:15px;font-weight:600;margin-bottom:12px}
+.sec p{margin:0 0 8px}
+.cmp{display:grid;grid-template-columns:5.5em 1fr 3em 1fr 2.6em;gap:8px 10px;align-items:center;font-size:14px}
+.cmp .hd{font-size:12px;color:var(--muted)}
+.cmp .track{height:14px;background:var(--surface)}
+.cmp .fill{display:block;height:100%;background:var(--navy);opacity:.4}
+.cmp .fill.on{opacity:1}
+.cmp .fill.pf{background:var(--orange)}
+.cmp .n{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.cmp .nm.on{font-weight:600}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.2em 1fr;gap:6px;padding:14px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0;padding-top:0}
+.steps li::before{content:counter(s);font-size:22px;font-weight:300;color:var(--navy);line-height:1.2}
+.steps b{display:block;font-weight:600}
+.steps p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.steps ul{margin:6px 0 0;padding-left:1.1em;font-size:15px}
+.kv{display:grid;grid-template-columns:8.5em 1fr;gap:8px 16px;font-size:15px;margin:0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.badges span{border:1px solid var(--line);padding:5px 10px;font-size:13px}
+#result{animation:rise .5s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+#copyMsg{font-size:13px;color:var(--muted);align-self:center}
+@media (max-width:480px){.cmp{grid-template-columns:4.8em 1fr 2.6em 1fr 2.2em;gap:8px 6px}.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}}
+</style>
+<section id="result" class="hidden">
+  <div class="kicker" id="rCode"></div>
+  <h2 id="rName"></h2>
+  <p id="rSub"></p>
+  <dl class="kv" id="rDesc"></dl>
+  <div class="badges" id="rBadges"></div>
+
+  <div class="sec">
+    <h3>분야별 능력치</h3>
+    <div class="cmp" id="rBars"></div>
+    <p class="note" style="margin-top:14px">강점은 모은 카드의 레벨 합을 그 분야 만점으로 나눈 값이에요. 성향은 상황 16개에서 그 분야를 고른 횟수이고, 분야마다 8번씩 나옵니다.</p>
+  </div>
+
+  <div class="sec">
+    <h3>내 카드 덱</h3>
+    <dl class="kv" id="rCareer"></dl>
+    <p class="note" style="margin-top:14px">괄호 안은 내가 붙인 레벨입니다.</p>
+  </div>
+
+  <div class="sec">
+    <h3>함께 보는 정보</h3>
+    <dl class="kv" id="rInfo"></dl>
+  </div>
+
+  <div class="sec">
+    <h3>기록 저장</h3>
+    <p id="saveMsg" role="status" style="margin:0 0 10px"></p>
+    <button class="ghost hidden" id="retryBtn" type="button">다시 저장하기</button>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="copyBtn" type="button">결과 복사해서 자랑하기</button>
+    <button class="ghost" id="againBtn" type="button">한 번 더</button>
+    <span id="copyMsg" role="status"></span>
+  </div>
+  <p class="note">참고 자료: 직무재설계 TF 8개 분야 직무체계(안) · NCS(국가직무능력표준) 분류와 능력단위 · 홀랜드 직업흥미 6유형</p>
+</section>
+
+</main>
+<script>
+// ▼ Supabase 프로젝트의 주소와 공개(anon/publishable) 키를 넣으세요. service_role 키는 절대 넣지 마세요.
+const SUPABASE_URL="https://zhazjxabfrrcrpjftymh.supabase.co";
+const SUPABASE_KEY="sb_publishable_I8Yl7GJlW6Oj3XqUBo9_Rw_V5ApX2N2";
+const TABLE="job_career_responses";
+
+// 8개 분야: 직무재설계 TF 8개 분야 직무체계(안)
+const F={
+SP:{name:"전략기획",tasks:"중장기 전략, 연구사업 기획, 예산, 대정부, 기관평가",desc:"기관이 갈 방향을 정하고 재원을 나누는 분야입니다."},
+RM:{name:"연구관리",tasks:"연구사업 전주기 관리, 연구부서 행정 지원",desc:"과제가 협약부터 정산까지 막힘없이 흘러가게 하는 분야입니다."},
+PM:{name:"성과관리",tasks:"대외협력, 홍보, 성과확산, 발간, 기록물",desc:"연구 성과를 알리고 남기는 분야입니다."},
+FN:{name:"재정관리",tasks:"출연금 교부, 자금 운용, 결산, 지출, 세무",desc:"돈의 흐름을 정확하게 기록하고 관리하는 분야입니다."},
+HR:{name:"인재개발",tasks:"인사기획, 채용, 평가, HRD, 복무, 급여",desc:"사람을 뽑고 키우고 일하기 좋은 제도를 만드는 분야입니다."},
+OS:{name:"운영지원",tasks:"ESG, 경영공시, 규정, 시설, 구매계약, 자산",desc:"기관이 매일 문제없이 돌아가도록 받치는 분야입니다."},
+DI:{name:"디지털정보",tasks:"정보시스템, 인프라, 정보보안, 개인정보보호",desc:"시스템과 데이터로 일하는 기반을 만드는 분야입니다."},
+AU:{name:"감사",tasks:"자체감사, 청렴, 인권경영",desc:"기관 운영이 기준대로 이루어지는지 독립적으로 확인하는 분야입니다."}};
+const ORDER=["SP","RM","PM","FN","HR","OS","DI","AU"];
+
+// 업무 카드: [id, 분야, 화면 묶음, 업무명, NCS 세분류·능력단위, 평가 문장]. 분야 안에서는 기초 업무가 앞에 옵니다.
+const GROUPS=["기획사무","재무·회계","총무·인사","정보기술","그 밖의 NCS 분류","기관 고유 업무"];
+const C=[
+["sp5","SP",0,"기관평가","경영기획 · 경영실적 분석","기관평가 지표에 맞춰 실적을 분석하고 보고서를 쓸 수 있다"],
+["sp4","SP",0,"대정부","경영기획 · 이해관계자 관리","정부 부처와 국회의 요구 자료에 대응하고 협의를 진행할 수 있다"],
+["sp3","SP",1,"예산","예산 · 연간종합예산 수립","예산 편성 지침에 따라 기관 예산안을 편성하고 배정할 수 있다"],
+["sp2","SP",0,"연구사업 기획","경영기획 · 신규사업 기획","연구사업 계획을 기획하고 부서 사이의 조정을 할 수 있다"],
+["sp1","SP",0,"중장기 전략","경영기획 · 경영방침 수립","기관의 중장기 전략과 연도별 경영목표를 세울 수 있다"],
+["rm3","RM",2,"연구부서 행정 지원","사무행정 · 사무행정 업무관리","연구부서의 출장·회의·구매 요청 같은 행정 처리를 맡을 수 있다"],
+["rm2","RM",5,"연구비 집행·정산","기관 고유 업무","연구비 집행 기준을 적용하고 과제 정산을 마칠 수 있다"],
+["rm1","RM",5,"과제 협약·계획","기관 고유 업무 (유사: 프로젝트관리)","연구과제 협약을 맺고 수행 계획과 변경 사항을 관리할 수 있다"],
+["rm4","RM",5,"과제 진행·평가","기관 고유 업무","과제 진행 상황과 성과를 점검하고 평가 절차를 운영할 수 있다"],
+["pm5","PM",5,"발간","기관 고유 업무","연구보고서와 정기간행물의 편집과 발간을 관리할 수 있다"],
+["pm3","PM",0,"온라인 홍보","PR · 온라인 PR","누리집과 SNS에 올릴 콘텐츠를 기획하고 운영할 수 있다"],
+["pm2","PM",0,"언론 홍보","PR · 언론 홍보","보도자료를 쓰고 언론 문의에 대응할 수 있다"],
+["pm6","PM",4,"기록물","문헌정보관리","기록물과 정보자료를 분류하고 보존·이관할 수 있다"],
+["pm4","PM",5,"성과확산","기관 고유 업무","포럼·세미나 같은 성과확산 행사를 기획하고 운영할 수 있다"],
+["pm1","PM",5,"대외협력","기관 고유 업무","국내외 기관과 협약을 맺고 교류 사업을 운영할 수 있다"],
+["fn3","FN",1,"지출","회계·감사 · 전표관리","지출 증빙을 검토하고 전표를 처리할 수 있다"],
+["fn4","FN",1,"세무","세무 · 원천징수, 부가가치세 신고","원천징수와 부가가치세 등 세무 신고를 할 수 있다"],
+["fn2","FN",1,"결산","회계·감사 · 결산처리","회계 기준에 따라 결산을 하고 재무제표를 작성할 수 있다"],
+["fn1","FN",1,"출연금 교부·자금 운용","자금","출연금 교부 절차를 처리하고 자금 운용 계획을 세울 수 있다"],
+["hr5","HR",5,"복무","기관 고유 업무","근태·휴가·유연근무 같은 복무를 규정에 맞게 관리할 수 있다"],
+["hr6","HR",2,"급여","인사 · 급여지급","급여와 사회보험을 계산하고 지급할 수 있다"],
+["hr2","HR",2,"채용","인사 · 인력채용","채용 계획을 세우고 전형을 운영할 수 있다"],
+["hr4","HR",2,"HRD(교육훈련)","인사 · 교육훈련 운영","교육 수요를 파악해 교육훈련 과정을 기획하고 운영할 수 있다"],
+["hr3","HR",2,"인사평가","인사 · 인사평가","평가 기준에 따라 인사평가를 운영하고 결과를 관리할 수 있다"],
+["hr1","HR",2,"인사기획","인사 · 인사기획","인력 운영 계획과 인사제도를 설계할 수 있다"],
+["os6","OS",2,"자산","총무 · 비품관리","물품과 자산을 취득부터 처분까지 대장으로 관리할 수 있다"],
+["os5","OS",4,"구매계약","구매조달 · 구매 발주관리","구매·용역 계약을 관련 법규에 맞게 체결하고 관리할 수 있다"],
+["os4","OS",2,"시설","자산관리 · 시설물 안전관리","건물과 설비의 유지보수와 안전 점검을 관리할 수 있다"],
+["os2","OS",5,"경영공시","기관 고유 업무","경영공시 항목을 기준에 맞게 작성하고 공시할 수 있다"],
+["os3","OS",4,"규정","법무관리","규정 제·개정안을 작성하고 심의 절차를 진행할 수 있다"],
+["os1","OS",5,"ESG","기관 고유 업무","ESG 경영 과제를 관리하고 실적을 정리할 수 있다"],
+["di1","DI",3,"정보시스템","IT시스템관리 · 응용SW 운영관리","업무용 정보시스템을 운영하고 개선 요구를 반영할 수 있다"],
+["di2","DI",3,"인프라","IT시스템관리 · HW·NW 운영관리","서버와 네트워크 같은 인프라를 운영하고 장애에 대응할 수 있다"],
+["di4","DI",3,"개인정보보호","개인정보보호관리·운영 · 개인정보보호 운영","개인정보 처리 현황을 관리하고 보호 조치를 적용할 수 있다"],
+["di3","DI",3,"정보보안","정보보호관리·운영 · 시스템·네트워크 보안 운영","정보보안 정책을 운영하고 보안 점검에 대응할 수 있다"],
+["au2","AU",5,"청렴","기관 고유 업무","청렴·반부패 제도를 운영하고 신고 사건을 처리할 수 있다"],
+["au3","AU",5,"인권경영","기관 고유 업무","인권경영 계획을 세우고 인권영향평가와 고충 처리를 운영할 수 있다"],
+["au1","AU",1,"자체감사","회계·감사 · 회계감사 (일부 대응)","감사 계획을 세우고 자체감사를 수행해 결과를 보고할 수 있다"]
+];
+const CARD={};C.forEach(c=>CARD[c[0]]={id:c[0],f:c[1],g:c[2],name:c[3],ncs:c[4],can:c[5]});
+const byField=f=>C.filter(c=>c[1]===f).map(c=>CARD[c[0]]);
+const SCALE=["걸음마","익히는 중","혼자서 척척","믿고 맡김","다들 물어봄"];
+
+// 장면: 선택지 = [분야, 홀랜드 유형(추정), 문장]. 분야마다 8번씩 나옵니다. t: 성장 방향(0 관리, 1 전문)
+const Q=[
+{t:"g",q:"월요일 아침, 새 연구사업이 확정됐다는 메일이 왔어요. 제일 먼저 손이 가는 일은?",o:[["SP","E","사업 목표와 추진 전략을 문서로 잡는다"],["RM","C","과제 협약과 일정표를 정리한다"],["PM","A","사업을 알릴 보도자료와 행사 계획을 짠다"],["OS","R","필요한 공간과 장비, 계약을 준비한다"]]},
+{t:"g",q:"1년짜리 연구보고서가 드디어 끝났어요. 뒷일 중 하나를 맡는다면?",o:[["RM","C","과제 종료 절차와 연구비 정산을 마무리한다"],["PM","A","보고서를 발간하고 요약 콘텐츠로 알린다"],["FN","C","집행 내역과 증빙을 회계 기준에 맞춰 확정한다"],["DI","I","성과 데이터를 시스템에 쌓고 검색되게 만든다"]]},
+{t:"g",q:"아침부터 원내가 술렁입니다. 민감한 문제가 터졌어요. 내가 나선다면?",o:[["PM","E","언론과 외부 문의에 대응한다"],["FN","C","돈의 흐름을 따라가 사실을 숫자로 확인한다"],["HR","S","관련 직원을 면담하고 인사 조치를 검토한다"],["AU","I","사실관계를 조사하고 책임 소재를 가린다"]]},
+{t:"t",q:"5년 뒤의 나, 어느 쪽이 더 마음에 드나요?",o:[[0,"","팀을 이끌며 사람과 일을 조율하는 사람"],[1,"","한 분야에서 누구나 찾아와 묻는 전문가"]]},
+{t:"g",q:"내년 계획을 짜는 철이 돌아왔어요. 이 중 하나만 한다면?",o:[["FN","C","자금 흐름과 지출 일정을 짠다"],["HR","S","인력 운영과 교육 계획을 세운다"],["OS","R","시설 보수와 구매 계획을 세운다"],["SP","E","예산안을 편성하고 정부와 협의한다"]]},
+{t:"g",q:"신입 직원이 첫 출근을 했어요. 내가 챙겨 주고 싶은 것은?",o:[["HR","S","입사 절차와 교육 과정"],["OS","R","자리와 비품, 출입증"],["DI","R","계정과 PC, 보안 설정"],["RM","S","소속 연구부서의 행정 절차 안내"]]},
+{t:"g",q:"10년 묵은 규정을 손보기로 했어요. 내가 맡고 싶은 부분은?",o:[["OS","C","규정 조문 개정안을 작성한다"],["DI","I","개인정보와 보안 기준을 반영한다"],["AU","I","개정안에 통제의 빈틈이 없는지 검토한다"],["PM","A","바뀐 내용을 직원과 외부에 알기 쉽게 알린다"]]},
+{t:"g",q:"새 업무시스템을 들여오기로 했어요. 회의에서 내가 손든 역할은?",o:[["DI","I","시스템을 설계하고 구축을 관리한다"],["AU","C","권한과 결재 흐름이 통제 기준에 맞는지 점검한다"],["SP","E","도입 효과와 투자 타당성을 정리해 보고한다"],["FN","C","회계와 지출 처리가 맞게 돌아가는지 검증한다"]]},
+{t:"g",q:"다음 달에 외부 평가단이 옵니다. 내가 맡고 싶은 준비는?",o:[["AU","C","지적될 만한 사항을 미리 점검하고 고친다"],["SP","E","실적보고서를 쓰고 평가위원에게 설명한다"],["RM","C","과제별 실적 자료를 모아 정리한다"],["HR","S","인력 운영 실적을 정리하고 직원 의견을 듣는다"]]},
+{t:"t",q:"퇴근길에 더 뿌듯한 날은?",o:[[0,"","팀이 함께 목표를 달성했을 때"],[1,"","어려운 문제를 내 지식으로 풀었을 때"]]},
+{t:"g",q:"창립 기념 행사 준비팀에 들어갔어요. 하고 싶은 일은?",o:[["SP","E","기관의 다음 10년 비전을 정리한다"],["PM","A","행사를 기획하고 홍보물을 만든다"],["HR","S","포상과 직원 참여 프로그램을 준비한다"],["DI","R","기념 누리집과 온라인 중계를 준비한다"]]},
+{t:"g",q:"연구비 사용 기준이 갑자기 바뀌었어요. 내가 먼저 하는 일은?",o:[["RM","S","연구자에게 바뀐 기준을 안내하고 과제별로 적용한다"],["FN","C","지출과 증빙 처리 기준을 고친다"],["OS","C","구매와 계약 절차를 새 기준에 맞춘다"],["AU","I","기준이 지켜지는지 점검할 계획을 세운다"]]}
+,{t:"g",q:"연말이 되자 부서마다 도와 달라는 연락이 옵니다. 제일 돕고 싶은 요청은?",o:[["SP","E","내년 사업계획에 넣을 실적 논리를 다듬어 달라"],["RM","C","과제 마감 서류를 같이 챙겨 달라"],["FN","C","안 맞는 결산 숫자를 찾아 달라"],["HR","S","연말 평가 일정과 면담을 조율해 달라"]]},
+{t:"g",q:"원내 큰 행사가 막 끝났어요. 뒷정리 중 하나를 맡는다면?",o:[["PM","A","행사 사진과 후기를 정리해 올린다"],["HR","S","참여 직원 의견을 듣고 수고한 사람을 챙긴다"],["OS","R","장소와 물품을 정리하고 용역 계약을 마무리한다"],["AU","C","집행이 절차대로 됐는지 확인한다"]]},
+{t:"g",q:"기관이 AI를 본격 도입하기로 했어요. 내가 맡고 싶은 일은?",o:[["SP","E","도입 전략과 단계별 계획을 짠다"],["PM","A","도입 소식과 성과를 바깥에 알린다"],["DI","I","도구를 고르고 업무시스템에 붙인다"],["AU","C","잘못 쓰이지 않게 점검 기준을 만든다"]]},
+{t:"g",q:"연구부서에서 너무 불편하다는 민원이 왔어요. 내가 고치고 싶은 것은?",o:[["RM","S","과제 행정 절차를 줄인다"],["FN","C","증빙과 지출 처리를 간단하게 만든다"],["OS","R","구매 요청부터 물품 수령까지의 과정을 손본다"],["DI","I","입력 화면을 고치고 반복 작업을 자동화한다"]]},
+{t:"g",q:"사무실을 새 건물로 옮기게 됐어요. 맡고 싶은 일은?",o:[["SP","E","이전 계획을 세우고 예산을 확보한다"],["HR","S","직원 의견을 모아 자리 배치 원칙을 정한다"],["OS","R","이사와 시설 공사, 계약을 챙긴다"],["DI","R","전산실과 네트워크를 옮긴다"]]},
+{t:"g",q:"우리 연구 성과가 크게 주목받고 있어요. 이때 내가 하고 싶은 일은?",o:[["RM","C","후속 과제로 이어지게 협약과 계획을 준비한다"],["PM","A","인터뷰와 후속 콘텐츠를 만든다"],["FN","C","늘어날 연구비에 맞춰 자금 계획을 세운다"],["AU","I","발표된 성과 수치가 정확한지 검증한다"]]}
+];
+const KIND={g:"STAGE 3 · 상황 선택",t:"STAGE 3 · 보너스 질문"};
+const HOL={R:"현실형",I:"탐구형",A:"예술형",S:"사회형",E:"진취형",C:"관습형"};
+
+const $=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+let who={name:"",dept:""},picked=new Set(),rate={},idx=0,ans=[],order=[],payload=null;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){["start","exp","skill","quiz","result"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0)}
+
+// 시작 화면
+(function(){const g=$("groupList");ORDER.forEach(k=>{const d=el("div");d.append(el("b","",F[k].name),el("span","",F[k].tasks));g.append(d)})})();
+
+// 1단계
+function renderExp(){const box=$("expList");box.textContent="";const grid=el("div","cards");
+ C.forEach(c=>{const b=el("button","card");b.type="button";b.setAttribute("aria-pressed",picked.has(c[0])?"true":"false");b.append(el("b","",c[3]));
+  b.addEventListener("click",()=>{if(picked.has(c[0])){picked.delete(c[0]);delete rate[c[0]]}else picked.add(c[0]);b.setAttribute("aria-pressed",picked.has(c[0])?"true":"false");expCount()});grid.append(b)});
+ box.append(grid);expCount()}
+function expCount(){$("expCount").textContent=picked.size?"카드 "+picked.size+"장 획득":"아직 카드가 없어요"}
+
+// 2단계
+function renderSkill(){const box=$("skillList");box.textContent="";
+ C.filter(c=>picked.has(c[0])).forEach(c=>{const it=el("div","item");it.append(el("b","",c[3]),el("p","",c[5]));const sc=el("div","scale");sc.setAttribute("role","radiogroup");sc.setAttribute("aria-label",c[3]);
+  SCALE.forEach((lab,i)=>{const b=el("button");b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked",rate[c[0]]===i+1?"true":"false");b.append(el("i","","Lv."+(i+1)),document.createTextNode(lab));
+   b.addEventListener("click",()=>{rate[c[0]]=i+1;sc.querySelectorAll("button").forEach((x,j)=>x.setAttribute("aria-checked",j===i?"true":"false"));skillCount()});sc.append(b)});
+  it.append(sc);box.append(it)});skillCount()}
+function skillCount(){const n=[...picked].filter(id=>rate[id]).length;$("skillCount").textContent=n+" / "+picked.size+"장 완료";$("skillNext").disabled=n<picked.size}
+
+// 3단계
+function beginQuiz(){idx=0;ans=new Array(Q.length).fill(null);order=Q.map(q=>shuffle(q.o.map((_,i)=>i)));show("quiz");renderQ()}
+function renderQ(){const q=Q[idx];$("qKind").textContent=KIND[q.t];$("qCount").textContent=(idx+1)+" / "+Q.length;
+ $("barFill").style.width=(60+idx/Q.length*40)+"%";$("qText").textContent=q.q;
+ const box=$("opts");box.textContent="";
+ order[idx].forEach((oi,n)=>{const b=el("button","opt"+(ans[idx]===oi?" sel":""));b.type="button";b.append(el("kbd","",String(n+1)),el("span","",q.o[oi][2]));b.addEventListener("click",()=>pick(oi));box.append(b)});
+ const f=box.querySelector("button");if(f)f.focus({preventScroll:true})}
+function pick(oi){ans[idx]=oi;if(idx<Q.length-1){idx++;renderQ()}else finish()}
+
+function compute(){
+ const st={},cnt={},pf={},hol={R:0,I:0,A:0,S:0,E:0,C:0},t=[0,0];
+ ORDER.forEach(k=>{const cs=byField(k);let s=0,n=0;cs.forEach(c=>{if(picked.has(c.id)){s+=rate[c.id]||0;n++}});st[k]=Math.round(s/(cs.length*5)*100);cnt[k]=n;pf[k]=0});
+ Q.forEach((q,i)=>{if(ans[i]===null)return;const o=q.o[ans[i]];if(q.t==="g"){pf[o[0]]++;hol[o[1]]++}else t[o[0]]++});
+ const pos=k=>ORDER.indexOf(k);
+ const sRank=ORDER.slice().sort((a,b)=>st[b]-st[a]||cnt[b]-cnt[a]||pos(a)-pos(b));
+ const S=st[sRank[0]]>0?sRank[0]:null;
+ const pRank=ORDER.slice().sort((a,b)=>pf[b]-pf[a]||st[b]-st[a]||pos(a)-pos(b));
+ const P=pRank[0];
+ const hTop=Object.keys(hol).sort((a,b)=>hol[b]-hol[a]).filter(k=>hol[k]>0).slice(0,2);
+ const track=t[0]===t[1]?"균형":(t[0]>t[1]?"관리":"전문");
+ return{st,cnt,pf,hol,hTop,track,S,P}}
+
+function finish(){const r=compute(),S=r.S,P=r.P;
+ $("rCode").textContent=who.name+" 님의 직무성향 테스트 결과";
+ $("rName").textContent=!S?"마음이 가는 분야는 "+F[P].name:(S===P?"강점도 성향도 "+F[S].name:"강점은 "+F[S].name+", 성향은 "+F[P].name);
+ const sub=!S?"아직 모은 카드는 없어요. 상황에서 가장 많이 고른 분야입니다":(S===P?"카드가 가장 센 분야와 상황에서 가장 많이 고른 분야가 같아요":"카드가 가장 센 분야와 상황에서 가장 많이 고른 분야가 달라요");$("rSub").textContent=sub;
+ const ds=$("rDesc");ds.textContent="";
+ if(S)ds.append(el("dt","",(S===P?"":"강점 · ")+F[S].name),el("dd","",F[S].tasks));
+ if(!S||S!==P)ds.append(el("dt","",(S?"성향 · ":"")+F[P].name),el("dd","",F[P].tasks));
+ const bd=[],nf=ORDER.filter(k=>r.cnt[k]).length;
+ if(!picked.size)bd.push("새싹");if(S&&S===P)bd.push("천직");if(S&&S!==P)bd.push("두 마음");
+ if(Object.values(rate).some(v=>v===5))bd.push("만렙 카드 보유");if(nf>=3)bd.push("팔방미인");if(nf===1&&picked.size>=2)bd.push("한 우물");if(picked.size>=10)bd.push("카드 수집가");
+ const bg=$("rBadges");bg.textContent="";bd.forEach(x=>bg.append(el("span","",x)));
+ const bars=$("rBars");bars.textContent="";
+ bars.append(el("span","hd","분야"),el("span","hd","강점"),el("span","hd",""),el("span","hd","성향"),el("span","hd",""));
+ ORDER.forEach(k=>{const nm=el("span","nm"+(k===S||k===P?" on":""),F[k].name);
+  const t1=el("span","track"),f1=el("span","fill"+(k===S?" on":""));f1.style.width=r.st[k]+"%";t1.append(f1);
+  const t2=el("span","track"),f2=el("span","fill pf"+(k===P?" on":""));f2.style.width=(r.pf[k]/8*100)+"%";t2.append(f2);
+  bars.append(nm,t1,el("span","n",r.st[k]+"%"),t2,el("span","n",r.pf[k]+"회"))});
+ const car=$("rCareer");car.textContent="";
+ const fields=ORDER.filter(k=>r.cnt[k]).sort((a,b)=>r.st[b]-r.st[a]);
+ if(!fields.length)car.append(el("dt","","모은 카드"),el("dd","","아직 없어요"));
+ fields.forEach(k=>{const cs=byField(k).filter(c=>picked.has(c.id)).sort((a,b)=>rate[b.id]-rate[a.id]);car.append(el("dt","",F[k].name),el("dd","",cs.map(c=>c.name+"(Lv."+rate[c.id]+")").join(", ")))});
+ const careerTxt=fields.map(k=>F[k].name+": "+byField(k).filter(c=>picked.has(c.id)).sort((a,b)=>rate[b.id]-rate[a.id]).map(c=>c.name+"(Lv."+rate[c.id]+")").join(", ")).join("\n");
+ const holTxt=r.hTop.length?r.hTop.map(k=>HOL[k]+"("+k+")").join(" · "):"없음";
+ const trackTxt=r.track==="관리"?"사람과 일을 이끄는 리더 쪽":(r.track==="전문"?"한 분야를 깊이 파는 고수 쪽":"리더와 고수 사이에서 고민 중");
+ const expTxt=picked.size?picked.size+"장 ("+ORDER.filter(k=>r.cnt[k]).map(k=>F[k].name+" "+r.cnt[k]).join(", ")+")":"없음";
+ const info=$("rInfo");info.textContent="";
+ [["모은 카드",expTxt],["성장 방향",trackTxt],["성향 유형",holTxt]].forEach(([a,b])=>{info.append(el("dt","",a),el("dd","",b))});
+ $("copyMsg").textContent="";
+ const exp={};[...picked].forEach(id=>exp[id]=rate[id]);
+ payload={name:who.name,dept:who.dept||null,strength_field:S,pref_field:P,strength_scores:r.st,pref_scores:r.pf,experience:exp,holland:r.hTop.join(""),track:r.track,answers:Q.map((q,i)=>ans[i]===null?null:q.o[ans[i]][0])};
+ save();
+ window._summary="[직무성향 테스트] "+who.name+"\n"+$("rName").textContent+(bd.length?"\n배지: "+bd.join(", "):"")+"\n강점: "+ORDER.map(k=>F[k].name+" "+r.st[k]+"%").join(", ")+"\n성향: "+ORDER.map(k=>F[k].name+" "+r.pf[k]).join(", ")+"\n성장 방향: "+trackTxt+(careerTxt?"\n내 카드 덱\n"+careerTxt:"");
+ show("result")}
+
+async function save(){const m=$("saveMsg"),rb=$("retryBtn");rb.classList.add("hidden");
+ if(!SUPABASE_URL||!SUPABASE_KEY){m.textContent="저장 설정이 없어서 기록이 저장되지 않았어요. 지금 화면은 미리보기입니다.";return}
+ m.textContent="저장하는 중입니다.";
+ try{const res=await fetch(SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/"+TABLE,{method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(payload)});
+  if(!res.ok)throw new Error(res.status);m.textContent=who.name+" 님의 기록을 저장했어요."}
+ catch(e){m.textContent="저장하지 못했어요. 인터넷 연결을 확인한 뒤 다시 저장하기를 눌러 주세요. 계속 안 되면 결과를 복사해 담당자에게 보내 주세요.";rb.classList.remove("hidden")}}
+
+$("who").addEventListener("submit",e=>{e.preventDefault();const n=$("fName").value.trim();
+ if(!n){$("whoMsg").textContent="이름을 입력해 주세요.";$("fName").focus();return}
+ $("whoMsg").textContent="";who={name:n,dept:""};picked=new Set();rate={};renderExp();show("exp")});
+$("expBack").addEventListener("click",()=>show("start"));
+$("expNext").addEventListener("click",()=>{if(picked.size){renderSkill();show("skill")}else beginQuiz()});
+$("skillBack").addEventListener("click",()=>{renderExp();show("exp")});
+$("skillNext").addEventListener("click",beginQuiz);
+$("backBtn").addEventListener("click",()=>{if(idx>0){idx--;renderQ()}else if(picked.size){renderSkill();show("skill")}else{renderExp();show("exp")}});
+$("retryBtn").addEventListener("click",save);$("againBtn").addEventListener("click",()=>show("start"));
+$("copyBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(window._summary);$("copyMsg").textContent="복사했습니다. 메신저에 붙여 넣어 보세요."}catch(e){$("copyMsg").textContent="복사가 막혀 있습니다. 화면을 직접 선택해 복사해 주세요."}});
+document.addEventListener("keydown",e=>{if($("quiz").classList.contains("hidden")||e.target.tagName==="INPUT")return;const n=parseInt(e.key,10);if(n>=1&&n<=order[idx].length)pick(order[idx][n-1])});
+</script>
+</body>
+</html>
