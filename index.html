@@ -64,7 +64,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div class="prog hidden" id="prog"><b id="progName"></b><span class="exp"><i id="progFill"></i></span><span id="progCount"></span></div>
 
 <style>
-#start .hero{padding:8px 4px 0}
+#start .hero{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:center;padding:8px 4px 0}
+.basis{background:#fff;border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow)}
+.basis h2{font-size:16px;font-weight:900;margin-bottom:12px}
+.basis dl{margin:0;display:flex;flex-direction:column;gap:12px}
+.basis dt{font-size:13px;font-weight:800;color:var(--purple)}
+.basis dd{margin:2px 0 0;font-size:15px;font-weight:700;line-height:1.45}
 #start h1{font-size:clamp(40px,8vw,68px);font-weight:900;line-height:1.08;letter-spacing:-.02em;transform:rotate(-3deg);transform-origin:left;margin:10px 0 18px}
 #start h1 em{font-style:normal;display:block;color:#ff8a00;text-shadow:0 3px 0 #fff}
 #start h1 span{color:#3a2fa0;text-shadow:0 3px 0 #fff}
@@ -77,6 +82,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stages li{background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 4px 12px rgba(91,75,196,.1)}
 .stages b{display:block;font-size:13px;color:var(--purple);font-weight:800}
 .stages span{font-size:14px;font-weight:600}
+@media (max-width:760px){#start .hero{grid-template-columns:1fr}}
 @media (max-width:640px){.stages{grid-template-columns:1fr}}
 </style>
 <section id="start" class="panel">
@@ -89,6 +95,14 @@ button{font:inherit;color:inherit;cursor:pointer}
         <p id="whoMsg" class="msg" role="alert"></p>
         <button class="pill go" type="submit">▶ 테스트 시작</button>
       </form>
+    </div>
+    <div class="basis">
+      <h2>이 테스트는 이렇게 만들었습니다</h2>
+      <dl>
+        <div><dt>결과로 나오는 8개 분야</dt><dd>직무재설계 TF 8개 분야 직무체계(안)</dd></div>
+        <div><dt>해본 업무와 숙련도 문항</dt><dd>NCS(국가직무능력표준)의 직무 분류와 능력단위 참고</dd></div>
+        <div><dt>상황 선택 문항</dt><dd>홀랜드 직업흥미 6유형 이론 참고</dd></div>
+      </dl>
     </div>
   </div>
   <ol class="stages">
