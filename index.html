@@ -3,213 +3,282 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>직무성향 테스트</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <style>
-/* 한 화면에 한 단계. 흰 캔버스, 사각 모서리, 1px 헤어라인, 네이비 주조 + 오렌지 포인트(선택 상태에만) */
-:root{--bg:#ffffff;--surface:#f4f4f7;--ink:#16162a;--muted:#5d5d73;--line:#d9d9e3;--navy:#373282;--navy-ink:#ffffff;--orange:#ED911A;
---display:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--body:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121220;--surface:#1c1c2e;--ink:#ececf4;--muted:#a3a3b8;--line:#34344a;--navy:#8f8ae0;--navy-ink:#121220;--orange:#f2a544;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#121220;--surface:#1c1c2e;--ink:#ececf4;--muted:#a3a3b8;--line:#34344a;--navy:#8f8ae0;--navy-ink:#121220;--orange:#f2a544;color-scheme:dark}
+/* 라벤더 하늘 배경 위에 둥근 흰 카드, 보라 주조 + 주황 알약 버튼, 고양이 마스코트 */
+:root{--ink:#2b2670;--muted:#6b679a;--line:#ddd8f7;--purple:#5b4bc4;--purple-d:#4335a8;--lav:#efecff;--orange:#ff9a1f;--orange-d:#f07c00;--card:#ffffff;
+--shadow:0 10px 28px rgba(91,75,196,.16);--r:22px;--font:"Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;word-break:keep-all}
-main{max-width:760px;margin:0 auto;padding:40px 20px 64px}
-h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+body{min-height:100vh;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;word-break:keep-all;
+ background:radial-gradient(60% 40% at 15% 100%,#fff 0,transparent 70%),radial-gradient(50% 35% at 85% 100%,#fff 0,transparent 70%),linear-gradient(180deg,#dcd6ff 0%,#ebe7ff 40%,#f8f3ff 100%);background-attachment:fixed}
+main{max-width:980px;margin:0 auto;padding:20px 16px 56px}
+h1,h2,h3{margin:0;text-wrap:balance}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .hidden{display:none!important}
-.kicker{font-size:13px;color:var(--muted);letter-spacing:.04em}
-.primary{background:var(--navy);color:var(--navy-ink);border:0;padding:14px 28px;font-weight:600;font-size:16px}
-.primary:hover{filter:brightness(1.1)}
-.primary:disabled{opacity:.4;cursor:not-allowed;filter:none}
-.ghost{background:none;border:1px solid var(--line);padding:13px 22px}
-.ghost:hover{border-color:var(--navy)}
-.note{font-size:13px;color:var(--muted);margin-top:20px;max-width:46em}
-.msg{margin:0;font-size:14px;color:#c0392b;min-height:1.4em}
-.step h2{font-size:clamp(22px,4.4vw,30px);font-weight:400;line-height:1.35;margin:8px 0 10px}
-.step .lead{color:var(--muted);margin:0 0 24px;max-width:40em}
-.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.bar{height:2px;background:var(--line);margin:10px 0 28px}
-.bar i{display:block;height:100%;background:var(--navy);width:0;transition:width .25s}
-.foot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:14px 0;margin-top:28px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.foot span{font-size:14px;color:var(--muted)}
-.back{background:none;border:0;padding:8px 0;color:var(--muted);font-size:14px;text-decoration:underline}
+.panel{background:rgba(255,255,255,.72);border:2px solid #fff;border-radius:28px;box-shadow:var(--shadow);padding:22px;backdrop-filter:blur(6px)}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;border:0;font-weight:700}
+.go{background:linear-gradient(180deg,#ffb347,#ff8a00);color:#fff;padding:15px 30px;font-size:18px;box-shadow:0 6px 0 #d96f00,0 12px 22px rgba(255,138,0,.35);transition:transform .1s,box-shadow .1s}
+.go:hover{filter:brightness(1.05)}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #d96f00,0 6px 12px rgba(255,138,0,.3)}
+.go:disabled{filter:grayscale(.7);opacity:.55;cursor:not-allowed}
+.soft{background:#fff;color:var(--purple);padding:10px 18px;box-shadow:0 4px 12px rgba(91,75,196,.18)}
+.soft:hover{background:var(--lav)}
+.note{font-size:13px;color:var(--muted);margin:14px 0 0}
+.msg{margin:0;font-size:14px;color:#d6336c;min-height:1.4em}
+/* 머리줄 */
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;color:#373282}
+.logo b{font-size:24px;font-weight:800;letter-spacing:.01em}
+.logo small{font-size:12px;font-weight:700;line-height:1.15}
+.dots{display:grid;grid-template-columns:repeat(3,5px);gap:2px}
+.dots i{width:5px;height:5px;border-radius:50%;background:#373282}
+.dots i:nth-child(9){background:#ED911A}
+.deck{background:var(--purple-d);color:#fff;padding:9px 18px}
+.deck svg{width:20px;height:20px}
+/* 진행 줄 */
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.prog .ava{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(91,75,196,.2);flex:none;overflow:hidden}
+.prog b{font-size:17px;font-weight:800;white-space:nowrap}
+.exp{flex:1;height:12px;border-radius:999px;background:#fff;overflow:hidden;box-shadow:inset 0 1px 3px rgba(91,75,196,.2)}
+.exp i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ffc35a,#ff8a00);transition:width .3s}
+.prog span{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 말풍선 */
+.bubble{position:relative;background:#fff;border-radius:999px;padding:14px 26px;box-shadow:var(--shadow);font-weight:700;font-size:clamp(16px,2.6vw,19px);line-height:1.45;display:flex;gap:12px;align-items:center}
+.bubble::before{content:"💡";font-size:26px;flex:none}
+.sub{color:var(--muted);margin:10px 4px 16px;font-size:15px}
+.foot{position:sticky;bottom:10px;margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.9);border-radius:999px;padding:10px 14px;box-shadow:var(--shadow)}
+.foot span{font-size:14px;font-weight:700;color:var(--muted)}
+.back{background:none;border:0;padding:8px 6px;color:var(--muted);font-size:14px;text-decoration:underline;margin-left:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="cat" viewBox="0 0 240 260">
+ <path d="M70 122C18 150 12 216 38 248c30-20 56-10 82-2 26-8 52-18 82 2 26-32 20-98-32-126z" fill="#5b4bc4"/>
+ <path d="M120 150c-20 30-30 60-28 94 10 0 19 2 28 4 9-2 18-4 28-4 2-34-8-64-28-94z" fill="#4335a8"/>
+ <path d="M165 216c40 0 46-40 30-52" stroke="#8a8798" stroke-width="14" fill="none" stroke-linecap="round"/>
+ <ellipse cx="95" cy="243" rx="19" ry="10" fill="#7b7889"/><ellipse cx="145" cy="243" rx="19" ry="10" fill="#7b7889"/>
+ <ellipse cx="120" cy="196" rx="52" ry="50" fill="#8a8798"/><ellipse cx="120" cy="208" rx="30" ry="32" fill="#bdbacb"/>
+ <path d="M80 172C56 152 50 128 60 112" stroke="#8a8798" stroke-width="21" fill="none" stroke-linecap="round"/>
+ <path d="M160 172c24-20 30-44 20-60" stroke="#8a8798" stroke-width="21" fill="none" stroke-linecap="round"/>
+ <circle cx="60" cy="108" r="12" fill="#a19eaf"/><circle cx="180" cy="108" r="12" fill="#a19eaf"/>
+ <path d="M60 64 68 10l42 30z" fill="#8a8798"/><path d="M180 64 172 10l-42 30z" fill="#8a8798"/>
+ <path d="M72 50 75 26l22 16z" fill="#f7a1b5"/><path d="M168 50 165 26l-22 16z" fill="#f7a1b5"/>
+ <ellipse cx="120" cy="90" rx="73" ry="62" fill="#8a8798"/>
+ <path d="M120 31v18M104 35l4 15M136 35l-4 15M50 92h14M51 104h12M190 92h-14M189 104h-12" stroke="#6b6878" stroke-width="5" stroke-linecap="round"/>
+ <ellipse cx="120" cy="113" rx="31" ry="20" fill="#c9c6d6"/>
+ <circle cx="91" cy="88" r="17" fill="#2b2b38"/><circle cx="91" cy="88" r="14" fill="#7ed957"/><circle cx="91" cy="88" r="9" fill="#1c1c28"/><circle cx="86" cy="82" r="4.5" fill="#fff"/>
+ <circle cx="149" cy="88" r="17" fill="#2b2b38"/><circle cx="149" cy="88" r="14" fill="#7ed957"/><circle cx="149" cy="88" r="9" fill="#1c1c28"/><circle cx="144" cy="82" r="4.5" fill="#fff"/>
+ <ellipse cx="70" cy="110" rx="9" ry="5" fill="#f7a1b5" opacity=".6"/><ellipse cx="170" cy="110" rx="9" ry="5" fill="#f7a1b5" opacity=".6"/>
+ <ellipse cx="120" cy="121" rx="6" ry="5" fill="#e9607e"/>
+ <path d="M114 104h12l-6 7z" fill="#f58aa5"/><path d="M120 111q-7 9-14 2M120 111q7 9 14 2" stroke="#4a4756" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ <path d="M78 140q42 25 84 0v13q-42 26-84 0z" fill="#4335a8"/>
+ <circle cx="120" cy="167" r="15" fill="#ff9a1f" stroke="#ffd08a" stroke-width="3"/>
+ <circle cx="120" cy="170" r="5" fill="#fff"/><circle cx="113" cy="163" r="2.4" fill="#fff"/><circle cx="120" cy="160" r="2.4" fill="#fff"/><circle cx="127" cy="163" r="2.4" fill="#fff"/>
+</symbol>
+<symbol id="cards" viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="15" rx="2.5" transform="rotate(-10 8 12)" fill="#b9aef5"/><rect x="9" y="4" width="11" height="15" rx="2.5" transform="rotate(8 15 12)" fill="#fff"/></symbol>
+<symbol id="crown" viewBox="0 0 64 40"><path d="M4 36 2 10l16 12L32 2l14 20 16-12-2 26z" fill="#ffc531" stroke="#f0a000" stroke-width="2" stroke-linejoin="round"/><circle cx="2" cy="9" r="3" fill="#ffc531"/><circle cx="32" cy="3" r="3" fill="#ffc531"/><circle cx="62" cy="9" r="3" fill="#ffc531"/></symbol>
+</svg>
 <main>
+<div class="hd">
+  <div class="logo"><b>STEPI</b><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><small>과학기술정책연구원</small></div>
+  <span class="pill deck hidden" id="deck"><svg><use href="#cards"/></svg><span id="deckN">직무 카드 0장</span></span>
+  <button class="pill soft hidden" id="againBtn" type="button">↻ 다시하기</button>
+</div>
+<div class="prog hidden" id="prog"><span class="ava"><svg viewBox="44 12 152 152" width="46" height="46"><use href="#cat" width="240" height="260"/></svg></span><b id="progName"></b><span class="exp"><i id="progFill"></i></span><span id="progCount"></span></div>
 
 <style>
-#start h1{font-size:clamp(30px,6vw,44px);font-weight:300;line-height:1.2;margin:8px 0 16px}
-#start p{max-width:38em;margin:0 0 12px}
-.flow{margin:20px 0 4px;padding:0;list-style:none;counter-reset:f;border-top:1px solid var(--line)}
-.flow li{counter-increment:f;display:grid;grid-template-columns:2em 1fr;gap:4px;padding:10px 0;border-bottom:1px solid var(--line)}
-.flow li::before{content:counter(f);color:var(--muted);font-variant-numeric:tabular-nums}
-.flow b{font-weight:600}
-.flow span{color:var(--muted);font-size:14px}
-.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);margin:24px 0 28px}
-.groups div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 14px}
-.groups b{display:block;font-weight:600}
+#start .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:8px;align-items:center}
+#start h1{font-size:clamp(40px,8vw,68px);font-weight:900;line-height:1.08;letter-spacing:-.02em;transform:rotate(-3deg);transform-origin:left;margin:10px 0 18px}
+#start h1 em{font-style:normal;display:block;color:#ff8a00;text-shadow:0 3px 0 #fff}
+#start h1 span{color:#3a2fa0;text-shadow:0 3px 0 #fff}
+#start .tag{font-size:18px;font-weight:700;margin:0 0 20px;max-width:20em}
+#start .mascot{width:100%;max-width:340px;justify-self:center;filter:drop-shadow(0 14px 18px rgba(91,75,196,.25));animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.who{display:flex;flex-direction:column;gap:12px;max-width:22em}
+.who input{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;padding:13px 20px}
+.who input::placeholder{color:#a9a5cf;font-weight:500}
+.who .go{align-self:flex-start}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.stages li{background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 4px 12px rgba(91,75,196,.1)}
+.stages b{display:block;font-size:13px;color:var(--purple);font-weight:800}
+.stages span{font-size:14px;font-weight:600}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin:14px 0 0}
+.groups div{background:rgba(255,255,255,.7);border-radius:16px;padding:10px 14px}
+.groups b{display:block;font-weight:800}
 .groups span{font-size:13px;color:var(--muted)}
-.who{display:flex;flex-direction:column;gap:14px;max-width:26em}
-.who label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
-.who input[type=text]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:11px 12px;border-radius:0}
-.who .agree{flex-direction:row;align-items:flex-start;gap:10px;color:var(--ink)}
-.who .agree input{margin-top:5px}
-.who .primary{align-self:flex-start}
+@media (max-width:640px){#start .hero{grid-template-columns:1fr}#start .mascot{max-width:200px;order:-1}.stages{grid-template-columns:1fr}}
 </style>
-<section id="start">
-  <div class="kicker">STEPI 직무 카드 게임</div>
-  <h1>직무성향 테스트</h1>
-  <p>해본 일로 카드를 모으고, 카드마다 레벨을 매기고, 연구원에서 벌어지는 상황 16개를 골라 보세요. 8개 분야 가운데 지금 내 카드가 모인 분야와 마음이 가는 분야가 나옵니다.</p>
-  <ol class="flow">
-    <li><div><b>STAGE 1 · 카드 모으기</b> <span>1년 이상 해본 업무 카드를 집어요</span></div></li>
-    <li><div><b>STAGE 2 · 레벨 매기기</b> <span>모은 카드마다 Lv.1~5를 붙여요</span></div></li>
-    <li><div><b>STAGE 3 · 상황 선택</b> <span>18개 상황에서 끌리는 쪽을 골라요</span></div></li>
+<section id="start" class="panel">
+  <div class="hero">
+    <div>
+      <h1><span>직무성향</span><em>테스트!</em></h1>
+      <p class="tag">다양한 업무 상황을 경험하고, 나의 직무 강점을 찾아보세요!</p>
+      <form id="who" class="who" novalidate>
+        <input id="fName" type="text" maxlength="40" autocomplete="name" placeholder="이름을 입력하세요" aria-label="이름" required>
+        <p id="whoMsg" class="msg" role="alert"></p>
+        <button class="pill go" type="submit">▶ 게임 시작하기 ›</button>
+      </form>
+    </div>
+    <svg class="mascot" viewBox="0 0 240 260" role="img" aria-label="보라색 망토를 두른 고양이"><use href="#cat"/></svg>
+  </div>
+  <ol class="stages">
+    <li><b>STAGE 1 · 카드 모으기</b><span>1년 이상 해본 업무 카드를 집어요</span></li>
+    <li><b>STAGE 2 · 레벨 매기기</b><span>모은 카드마다 Lv.1~5를 붙여요</span></li>
+    <li><b>STAGE 3 · 상황 선택</b><span>18개 상황에서 끌리는 쪽을 골라요</span></li>
   </ol>
-  <p class="note" style="margin-top:8px">10분쯤 걸려요. 정답도 오답도 없습니다.</p>
   <div class="groups" id="groupList"></div>
-  <form id="who" class="who" novalidate>
-    <label for="fName">이름 <input id="fName" type="text" maxlength="40" autocomplete="name" required></label>
-    <p id="whoMsg" class="msg" role="alert"></p>
-    <button class="primary" type="submit">게임 시작</button>
-  </form>
-  <p class="note">내 경력을 가볍게 돌아보는 게임이에요. 이름과 게임 기록은 저장되어 담당자가 확인하며, 이 결과만으로 인사 배치나 평가를 정하지 않습니다.</p>
+  <p class="note">10분쯤 걸려요. 정답도 오답도 없습니다. 이름과 게임 기록은 저장되어 담당자가 확인하며, 이 결과만으로 인사 배치나 평가를 정하지 않습니다.</p>
 </section>
 
 <style>
-.grp{border-top:1px solid var(--line);padding:16px 0 6px}
-.grp h3{font-size:14px;font-weight:600;color:var(--muted);margin-bottom:10px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.card{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--bg);border:1px solid var(--line);padding:14px 14px}
-.card{transition:transform .12s,border-color .12s}
-.card:hover{border-color:var(--navy)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{position:relative;background:#fff;border:2px solid transparent;border-radius:18px;padding:16px 14px;text-align:center;box-shadow:0 4px 12px rgba(91,75,196,.12);transition:transform .12s,border-color .12s,background .12s}
+.card:hover{transform:translateY(-3px);border-color:#c9c0fa}
 .card:active{transform:scale(.97)}
-.card[aria-pressed=true]{border-color:var(--orange);background:var(--surface)}
-.card b{font-weight:600;font-size:15px}
-.card[aria-pressed=true] b::after{content:" ✓";color:var(--orange)}
-.card small{font-size:12px;color:var(--muted)}
+.card b{font-weight:800;font-size:15px}
+.card[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:#fff}
+.card[aria-pressed=true]::after{content:"✓";position:absolute;top:-8px;right:-6px;width:24px;height:24px;border-radius:50%;background:var(--orange);color:#fff;font-weight:900;font-size:14px;line-height:24px}
 </style>
-<section id="exp" class="step hidden">
-  <div class="top"><span>STAGE 1 · 카드 모으기</span><span>1 / 3</span></div>
-  <div class="bar"><i style="width:8%"></i></div>
-  <h2>1년 이상 해본 업무 카드를 전부 집어 보세요</h2>
-  <p class="lead">지금 담당이 아니어도 괜찮아요. 집을 카드가 없으면 그냥 넘어가도 됩니다.</p>
+<section id="exp" class="panel hidden">
+  <div class="bubble">1년 이상 해본 업무 카드를 전부 집어 보세요!</div>
+  <p class="sub">지금 담당이 아니어도 괜찮아요. 집을 카드가 없으면 그냥 넘어가도 됩니다.</p>
   <div id="expList"></div>
-  <div class="foot"><button class="primary" id="expNext" type="button">다음</button><span id="expCount"></span><button class="back" id="expBack" type="button">처음으로</button></div>
+  <div class="foot"><button class="pill go" id="expNext" type="button">다음 ›</button><span id="expCount"></span><button class="back" id="expBack" type="button">처음으로</button></div>
 </section>
 
 <style>
-.item{border-top:1px solid var(--line);padding:16px 0}
-.item b{display:block;font-weight:600}
-.item p{margin:2px 0 10px;color:var(--muted);font-size:15px}
-.scale{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line)}
-.scale button{background:var(--bg);border:0;border-right:1px solid var(--line);padding:10px 4px;font-size:13px;line-height:1.3}
-.scale button:last-child{border-right:0}
-.scale button:hover{background:var(--surface)}
-.scale button{transition:background .12s}
-.scale button[aria-checked=true]{background:var(--navy);color:var(--navy-ink)}
-.scale i{display:block;font-style:normal;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.item{background:#fff;border-radius:20px;padding:16px 18px;margin-bottom:10px;box-shadow:0 4px 12px rgba(91,75,196,.1)}
+.item b{display:block;font-weight:800;font-size:17px}
+.item p{margin:2px 0 12px;color:var(--muted);font-size:15px}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale button{background:var(--lav);border:2px solid transparent;border-radius:14px;padding:8px 2px;font-size:12px;font-weight:600;line-height:1.3;color:var(--muted);transition:background .12s,transform .12s}
+.scale button:hover{border-color:#c9c0fa}
+.scale button[aria-checked=true]{background:var(--purple);color:#fff;transform:scale(1.04)}
+.scale i{display:block;font-style:normal;font-size:15px;font-weight:900;color:var(--purple)}
+.scale button[aria-checked=true] i{color:#ffd08a}
 </style>
-<section id="skill" class="step hidden">
-  <div class="top"><span>STAGE 2 · 레벨 매기기</span><span>2 / 3</span></div>
-  <div class="bar"><i style="width:36%"></i></div>
-  <h2>모은 카드에 레벨을 붙여 주세요</h2>
-  <p class="lead">카드에 적힌 일을 혼자서 얼마나 해낼 수 있는지 솔직하게 골라 주세요.</p>
+<section id="skill" class="panel hidden">
+  <div class="bubble">모은 카드에 레벨을 붙여 주세요!</div>
+  <p class="sub">카드에 적힌 일을 혼자서 얼마나 해낼 수 있는지 솔직하게 골라 주세요.</p>
   <div id="skillList"></div>
-  <div class="foot"><button class="primary" id="skillNext" type="button" disabled>다음</button><span id="skillCount"></span><button class="back" id="skillBack" type="button">카드 다시 고르기</button></div>
+  <div class="foot"><button class="pill go" id="skillNext" type="button" disabled>다음 ›</button><span id="skillCount"></span><button class="back" id="skillBack" type="button">카드 다시 고르기</button></div>
 </section>
 
 <style>
-#qText{font-size:clamp(22px,4.4vw,30px);font-weight:400;line-height:1.35;margin-bottom:28px;min-height:2.7em}
-.opts{display:flex;flex-direction:column;gap:10px}
-.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--bg);border:1px solid var(--line);padding:16px 18px;width:100%}
-.opt:hover{border-color:var(--navy);background:var(--surface)}
-.opt.sel{border-color:var(--orange);background:var(--surface)}
-.opt kbd{font:inherit;font-size:13px;color:var(--muted);min-width:1.2em;font-variant-numeric:tabular-nums}
-#backBtn{margin-top:24px}
+#quiz .scene{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:end}
+#quiz .think{position:relative;width:150px}
+#quiz .think::after{content:"?";position:absolute;right:6px;top:-6px;font-size:44px;font-weight:900;color:var(--purple);transform:rotate(12deg)}
+#quiz .bubble{border-radius:26px;margin-bottom:14px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.opt{display:flex;flex-direction:column;gap:12px;justify-content:space-between;align-items:center;text-align:center;background:#fff;border:2px solid transparent;border-radius:20px;padding:18px 14px 14px;box-shadow:0 6px 16px rgba(91,75,196,.14);font-weight:700;transition:transform .12s,border-color .12s}
+.opt:hover{transform:translateY(-4px);border-color:#c9c0fa}
+.opt.sel{border-color:var(--orange)}
+.opt kbd{font:inherit;font-size:13px;font-weight:900;width:28px;height:28px;line-height:28px;border-radius:50%;background:var(--lav);color:var(--purple)}
+.opt em{font-style:normal;background:var(--purple);color:#fff;border-radius:999px;padding:7px 20px;font-size:14px;width:100%;max-width:180px}
+.opt:hover em{background:var(--purple-d)}
+#backBtn{margin:14px 0 0;display:block}
+@media (max-width:640px){#quiz .scene{grid-template-columns:1fr}#quiz .think{display:none}.opts{grid-template-columns:1fr}}
 </style>
-<section id="quiz" class="hidden">
-  <div class="top"><span id="qKind"></span><span id="qCount"></span></div>
-  <div class="bar"><i id="barFill"></i></div>
-  <h2 id="qText"></h2>
-  <div class="opts" id="opts"></div>
+<section id="quiz" class="panel hidden">
+  <div class="scene">
+    <div class="think"><svg viewBox="0 0 240 260" width="150"><use href="#cat"/></svg></div>
+    <div>
+      <div class="bubble"><span id="qText"></span></div>
+      <div class="opts" id="opts"></div>
+    </div>
+  </div>
   <button class="back" id="backBtn" type="button">이전 상황으로</button>
 </section>
 
 <style>
-#result h2{font-size:clamp(26px,5.2vw,38px);font-weight:300;line-height:1.25;margin:6px 0 6px}
-#rSub{color:var(--muted);margin:0 0 16px}
-#rDesc{margin:0 0 20px}
-.sec{border-top:1px solid var(--line);padding:22px 0}
-.sec h3{font-size:15px;font-weight:600;margin-bottom:12px}
-.sec p{margin:0 0 8px}
-.cmp{display:grid;grid-template-columns:5.5em 1fr 3em 1fr 2.6em;gap:8px 10px;align-items:center;font-size:14px}
-.cmp .hd{font-size:12px;color:var(--muted)}
-.cmp .track{height:14px;background:var(--surface)}
-.cmp .fill{display:block;height:100%;background:var(--navy);opacity:.4}
-.cmp .fill.on{opacity:1}
-.cmp .fill.pf{background:var(--orange)}
-.cmp .n{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
-.cmp .nm.on{font-weight:600}
-.steps{margin:0;padding:0;list-style:none;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:2.2em 1fr;gap:6px;padding:14px 0;border-top:1px solid var(--line)}
-.steps li:first-child{border-top:0;padding-top:0}
-.steps li::before{content:counter(s);font-size:22px;font-weight:300;color:var(--navy);line-height:1.2}
-.steps b{display:block;font-weight:600}
-.steps p{margin:2px 0 0;color:var(--muted);font-size:15px}
-.steps ul{margin:6px 0 0;padding-left:1.1em;font-size:15px}
-.kv{display:grid;grid-template-columns:8.5em 1fr;gap:8px 16px;font-size:15px;margin:0}
-.kv dt{color:var(--muted)}
-.kv dd{margin:0}
-.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
-.badges span{border:1px solid var(--line);padding:5px 10px;font-size:13px}
-#result{animation:rise .5s ease-out}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-#copyMsg{font-size:13px;color:var(--muted);align-self:center}
-@media (max-width:480px){.cmp{grid-template-columns:4.8em 1fr 2.6em 1fr 2.2em;gap:8px 6px}.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}}
+#result{position:relative;overflow:hidden;animation:rise .5s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(520px) rotate(540deg);opacity:0}}
+.win{display:grid;grid-template-columns:200px 1fr 230px;gap:16px;align-items:center;position:relative}
+.win .cheer{width:200px;filter:drop-shadow(0 12px 16px rgba(91,75,196,.25))}
+.banner{text-align:center}
+.banner .crown{width:64px;height:40px;display:block;margin:0 auto -6px}
+.banner .ttl{display:inline-block;background:linear-gradient(180deg,#fffaf0,#ffe9c2);border:3px solid #ffc978;border-radius:26px;padding:10px 28px 14px;box-shadow:0 8px 20px rgba(255,154,31,.25)}
+.banner .ttl small{display:block;font-size:20px;font-weight:800}
+#rName{font-size:clamp(26px,5vw,40px);font-weight:900;line-height:1.2;color:#3a2fa0}
+#rSub{font-weight:700;margin:14px 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tags span{background:#fff;color:var(--purple);font-weight:800;font-size:14px;border-radius:999px;padding:6px 14px;box-shadow:0 3px 8px rgba(91,75,196,.12)}
+.top3{background:#fff;border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.top3 h3{font-size:17px;font-weight:900;margin-bottom:10px}
+.top3 ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.top3 li{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;background:var(--lav);border-radius:14px;padding:8px 12px;font-weight:800}
+.top3 li i{font-style:normal;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;color:#fff;font-size:14px}
+.top3 li:nth-child(1) i{background:#ffb020}.top3 li:nth-child(2) i{background:#5b7df0}.top3 li:nth-child(3) i{background:#33b679}
+.dash{display:grid;grid-template-columns:260px 1fr 220px;gap:14px;margin-top:20px}
+.box{background:#fff;border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.box h3{font-size:16px;font-weight:900;margin-bottom:8px}
+.lv{background:linear-gradient(160deg,#6a59d6,#4335a8);color:#fff;position:relative;overflow:hidden;min-height:150px}
+.lv b{display:block;color:#ffc531;font-size:26px;font-weight:900}
+.lv strong{display:block;font-size:22px;font-weight:900;line-height:1.25;max-width:8em}
+.lv p{margin:8px 0 0;font-size:13px;opacity:.9;max-width:11em}
+.lv svg{position:absolute;right:-18px;bottom:-30px;width:130px;opacity:.95}
+.rate{margin-top:14px}
+.rate .row{display:flex;align-items:center;gap:10px}
+.rate .exp{background:var(--lav)}
+.rate strong{font-size:22px;font-weight:900;color:#3a2fa0}
+.legend{display:flex;gap:12px;font-size:12px;font-weight:700;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+#radar{width:100%;max-width:360px;display:block;margin:0 auto}
+#radar text{font-family:var(--font);font-size:11px;font-weight:700;fill:#2b2670;text-anchor:middle}
+.have{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;margin-bottom:12px}
+.have svg{width:34px;height:34px}
+.chk{margin:0;padding:0;list-style:none;font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:8px}
+.chk li{display:grid;grid-template-columns:22px 1fr;gap:6px}
+.chk li::before{content:"✓";width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:#33b679;color:#fff;font-size:12px;font-weight:900}
+.kv{display:grid;grid-template-columns:8em 1fr;gap:8px 14px;font-size:15px;margin:0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0;font-weight:600}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px}
+#copyMsg{font-size:13px;font-weight:700;color:var(--muted)}
+@media (max-width:860px){.win{grid-template-columns:1fr}.win .cheer{width:140px;margin:0 auto}.dash{grid-template-columns:1fr}.more{grid-template-columns:1fr}}
 </style>
-<section id="result" class="hidden">
-  <div class="kicker" id="rCode"></div>
-  <h2 id="rName"></h2>
-  <p id="rSub"></p>
-  <dl class="kv" id="rDesc"></dl>
-  <div class="badges" id="rBadges"></div>
-
-  <div class="sec">
-    <h3>분야별 능력치</h3>
-    <div class="cmp" id="rBars"></div>
-    <p class="note" style="margin-top:14px">강점은 모은 카드의 레벨 합을 그 분야 만점으로 나눈 값이에요. 성향은 상황 16개에서 그 분야를 고른 횟수이고, 분야마다 8번씩 나옵니다.</p>
+<section id="result" class="panel hidden">
+  <div class="confetti" id="confetti"></div>
+  <div class="win">
+    <svg class="cheer" viewBox="0 0 240 260" aria-hidden="true"><use href="#cat"/></svg>
+    <div class="banner">
+      <svg class="crown"><use href="#crown"/></svg>
+      <div class="ttl"><small id="rCode">당신은!</small><h2 id="rName"></h2></div>
+      <p id="rSub"></p>
+      <div class="tags" id="rTags"></div>
+    </div>
+    <div class="top3"><h3 id="rTopTitle">강점 분야 TOP 3</h3><ol id="rTop"></ol></div>
   </div>
-
-  <div class="sec">
-    <h3>내 카드 덱</h3>
-    <dl class="kv" id="rCareer"></dl>
-    <p class="note" style="margin-top:14px">괄호 안은 내가 붙인 레벨입니다.</p>
+  <div class="dash">
+    <div>
+      <div class="box lv"><b id="rLv"></b><strong id="rLvName"></strong><p id="rLvDesc"></p><svg viewBox="0 0 240 260" aria-hidden="true"><use href="#cat"/></svg></div>
+      <div class="box rate"><h3>카드 수집률</h3><div class="row"><span class="exp"><i id="rRateFill"></i></span><strong id="rRate"></strong></div></div>
+    </div>
+    <div class="box"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px"><h3 style="margin:0">직무별 능력치</h3><span class="legend"><span><i style="background:#5b4bc4"></i>강점</span><span><i style="background:#ff9a1f"></i>성향</span></span></div><svg id="radar" viewBox="0 0 360 300" role="img" aria-label="8개 분야 강점과 성향 그래프"></svg></div>
+    <div class="box"><div class="have"><svg><use href="#cards"/></svg><span id="rHave"></span></div><h3>주요 강점</h3><ul class="chk" id="rGood"></ul></div>
   </div>
-
-  <div class="sec">
-    <h3>함께 보는 정보</h3>
-    <dl class="kv" id="rInfo"></dl>
+  <div class="more">
+    <div class="box"><h3>내 카드 덱</h3><dl class="kv" id="rCareer"></dl></div>
+    <div class="box"><h3>함께 보는 정보</h3><dl class="kv" id="rInfo"></dl></div>
   </div>
-
-  <div class="sec">
-    <h3>기록 저장</h3>
-    <p id="saveMsg" role="status" style="margin:0 0 10px"></p>
-    <button class="ghost hidden" id="retryBtn" type="button">다시 저장하기</button>
-  </div>
-
   <div class="actions">
-    <button class="primary" id="copyBtn" type="button">결과 복사해서 자랑하기</button>
-    <button class="ghost" id="againBtn" type="button">한 번 더</button>
+    <button class="pill go" id="copyBtn" type="button">결과 복사하기 ›</button>
+    <button class="pill soft hidden" id="retryBtn" type="button">다시 저장하기</button>
+    <span id="saveMsg" role="status" style="font-size:14px;font-weight:700;color:var(--muted)"></span>
     <span id="copyMsg" role="status"></span>
   </div>
-  <p class="note">참고 자료: 직무재설계 TF 8개 분야 직무체계(안) · NCS(국가직무능력표준) 분류와 능력단위 · 홀랜드 직업흥미 6유형</p>
+  <p class="note">강점은 모은 카드의 레벨 합을 그 분야 만점으로 나눈 점수(100점 만점)이고, 성향은 상황 16개에서 그 분야를 고른 횟수(분야마다 8번)입니다.<br>참고 자료: 직무재설계 TF 8개 분야 직무체계(안) · NCS(국가직무능력표준) 분류와 능력단위 · 홀랜드 직업흥미 6유형</p>
 </section>
-
 </main>
 <script>
 // ▼ Supabase 프로젝트의 주소와 공개(anon/publishable) 키를 넣으세요. service_role 키는 절대 넣지 마세요.
@@ -301,34 +370,36 @@ const HOL={R:"현실형",I:"탐구형",A:"예술형",S:"사회형",E:"진취형"
 
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+const svg=(tag,attrs,txt)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!==undefined)e.textContent=txt;return e};
 let who={name:"",dept:""},picked=new Set(),rate={},idx=0,ans=[],order=[],payload=null;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function show(id){["start","exp","skill","quiz","result"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0)}
+function show(id){["start","exp","skill","quiz","result"].forEach(s=>$(s).classList.toggle("hidden",s!==id));
+ const play=id==="exp"||id==="skill"||id==="quiz";$("prog").classList.toggle("hidden",!play);$("deck").classList.toggle("hidden",!play);$("againBtn").classList.toggle("hidden",id!=="result");window.scrollTo(0,0)}
+function prog(name,pct,count){$("progName").textContent=name;$("progFill").style.width=pct+"%";$("progCount").textContent=count}
+function deck(){$("deckN").textContent="직무 카드 "+picked.size+"장"}
 
-// 시작 화면
 (function(){const g=$("groupList");ORDER.forEach(k=>{const d=el("div");d.append(el("b","",F[k].name),el("span","",F[k].tasks));g.append(d)})})();
 
-// 1단계
-function renderExp(){const box=$("expList");box.textContent="";const grid=el("div","cards");
+// STAGE 1
+function renderExp(){prog("STAGE 1",8,"1 / 3");const box=$("expList");box.textContent="";const grid=el("div","cards");
  C.forEach(c=>{const b=el("button","card");b.type="button";b.setAttribute("aria-pressed",picked.has(c[0])?"true":"false");b.append(el("b","",c[3]));
   b.addEventListener("click",()=>{if(picked.has(c[0])){picked.delete(c[0]);delete rate[c[0]]}else picked.add(c[0]);b.setAttribute("aria-pressed",picked.has(c[0])?"true":"false");expCount()});grid.append(b)});
  box.append(grid);expCount()}
-function expCount(){$("expCount").textContent=picked.size?"카드 "+picked.size+"장 획득":"아직 카드가 없어요"}
+function expCount(){$("expCount").textContent=picked.size?"카드 "+picked.size+"장 획득":"아직 카드가 없어요";deck()}
 
-// 2단계
-function renderSkill(){const box=$("skillList");box.textContent="";
+// STAGE 2
+function renderSkill(){prog("STAGE 2",36,"2 / 3");const box=$("skillList");box.textContent="";
  C.filter(c=>picked.has(c[0])).forEach(c=>{const it=el("div","item");it.append(el("b","",c[3]),el("p","",c[5]));const sc=el("div","scale");sc.setAttribute("role","radiogroup");sc.setAttribute("aria-label",c[3]);
   SCALE.forEach((lab,i)=>{const b=el("button");b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked",rate[c[0]]===i+1?"true":"false");b.append(el("i","","Lv."+(i+1)),document.createTextNode(lab));
    b.addEventListener("click",()=>{rate[c[0]]=i+1;sc.querySelectorAll("button").forEach((x,j)=>x.setAttribute("aria-checked",j===i?"true":"false"));skillCount()});sc.append(b)});
   it.append(sc);box.append(it)});skillCount()}
 function skillCount(){const n=[...picked].filter(id=>rate[id]).length;$("skillCount").textContent=n+" / "+picked.size+"장 완료";$("skillNext").disabled=n<picked.size}
 
-// 3단계
+// STAGE 3
 function beginQuiz(){idx=0;ans=new Array(Q.length).fill(null);order=Q.map(q=>shuffle(q.o.map((_,i)=>i)));show("quiz");renderQ()}
-function renderQ(){const q=Q[idx];$("qKind").textContent=KIND[q.t];$("qCount").textContent=(idx+1)+" / "+Q.length;
- $("barFill").style.width=(60+idx/Q.length*40)+"%";$("qText").textContent=q.q;
+function renderQ(){const q=Q[idx];prog("STAGE 3",60+idx/Q.length*40,(idx+1)+" / "+Q.length);$("qText").textContent=q.q;
  const box=$("opts");box.textContent="";
- order[idx].forEach((oi,n)=>{const b=el("button","opt"+(ans[idx]===oi?" sel":""));b.type="button";b.append(el("kbd","",String(n+1)),el("span","",q.o[oi][2]));b.addEventListener("click",()=>pick(oi));box.append(b)});
+ order[idx].forEach((oi,n)=>{const b=el("button","opt"+(ans[idx]===oi?" sel":""));b.type="button";b.append(el("kbd","",String(n+1)),el("span","",q.o[oi][2]),el("em","","선택하기 ›"));b.addEventListener("click",()=>pick(oi));box.append(b)});
  const f=box.querySelector("button");if(f)f.focus({preventScroll:true})}
 function pick(oi){ans[idx]=oi;if(idx<Q.length-1){idx++;renderQ()}else finish()}
 
@@ -343,48 +414,57 @@ function compute(){
  const P=pRank[0];
  const hTop=Object.keys(hol).sort((a,b)=>hol[b]-hol[a]).filter(k=>hol[k]>0).slice(0,2);
  const track=t[0]===t[1]?"균형":(t[0]>t[1]?"관리":"전문");
- return{st,cnt,pf,hol,hTop,track,S,P}}
+ return{st,cnt,pf,hol,hTop,track,S,P,sRank,pRank}}
 
-function finish(){const r=compute(),S=r.S,P=r.P;
- $("rCode").textContent=who.name+" 님의 직무성향 테스트 결과";
- $("rName").textContent=!S?"마음이 가는 분야는 "+F[P].name:(S===P?"강점도 성향도 "+F[S].name:"강점은 "+F[S].name+", 성향은 "+F[P].name);
- const sub=!S?"아직 모은 카드는 없어요. 상황에서 가장 많이 고른 분야입니다":(S===P?"카드가 가장 센 분야와 상황에서 가장 많이 고른 분야가 같아요":"카드가 가장 센 분야와 상황에서 가장 많이 고른 분야가 달라요");$("rSub").textContent=sub;
- const ds=$("rDesc");ds.textContent="";
- if(S)ds.append(el("dt","",(S===P?"":"강점 · ")+F[S].name),el("dd","",F[S].tasks));
- if(!S||S!==P)ds.append(el("dt","",(S?"성향 · ":"")+F[P].name),el("dd","",F[P].tasks));
- const bd=[],nf=ORDER.filter(k=>r.cnt[k]).length;
- if(!picked.size)bd.push("새싹");if(S&&S===P)bd.push("천직");if(S&&S!==P)bd.push("두 마음");
- if(Object.values(rate).some(v=>v===5))bd.push("만렙 카드 보유");if(nf>=3)bd.push("팔방미인");if(nf===1&&picked.size>=2)bd.push("한 우물");if(picked.size>=10)bd.push("카드 수집가");
- const bg=$("rBadges");bg.textContent="";bd.forEach(x=>bg.append(el("span","",x)));
- const bars=$("rBars");bars.textContent="";
- bars.append(el("span","hd","분야"),el("span","hd","강점"),el("span","hd",""),el("span","hd","성향"),el("span","hd",""));
- ORDER.forEach(k=>{const nm=el("span","nm"+(k===S||k===P?" on":""),F[k].name);
-  const t1=el("span","track"),f1=el("span","fill"+(k===S?" on":""));f1.style.width=r.st[k]+"%";t1.append(f1);
-  const t2=el("span","track"),f2=el("span","fill pf"+(k===P?" on":""));f2.style.width=(r.pf[k]/8*100)+"%";t2.append(f2);
-  bars.append(nm,t1,el("span","n",r.st[k]+"%"),t2,el("span","n",r.pf[k]+"회"))});
+function radar(r){const g=$("radar");g.textContent="";const cx=180,cy=150,R=95,n=ORDER.length;
+ const pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+Math.cos(a)*R*v,cy+Math.sin(a)*R*v]};
+ [.25,.5,.75,1].forEach(v=>g.append(svg("polygon",{points:ORDER.map((_,i)=>pt(i,v).join(",")).join(" "),fill:v===1?"#f5f3ff":"none",stroke:"#d8d2f7","stroke-width":1})));
+ ORDER.forEach((_,i)=>{const p=pt(i,1);g.append(svg("line",{x1:cx,y1:cy,x2:p[0],y2:p[1],stroke:"#d8d2f7","stroke-width":1}))});
+ const poly=(vals,stroke,fill)=>{g.append(svg("polygon",{points:vals.map((v,i)=>pt(i,Math.max(v,.03)).join(",")).join(" "),fill,stroke,"stroke-width":2.5,"stroke-linejoin":"round"}));vals.forEach((v,i)=>{const p=pt(i,Math.max(v,.03));g.append(svg("circle",{cx:p[0],cy:p[1],r:3,fill:stroke}))})};
+ poly(ORDER.map(k=>r.pf[k]/8),"#ff9a1f","rgba(255,154,31,.18)");
+ poly(ORDER.map(k=>r.st[k]/100),"#5b4bc4","rgba(91,75,196,.28)");
+ ORDER.forEach((k,i)=>{const p=pt(i,1.3);g.append(svg("text",{x:p[0],y:p[1]-2},F[k].name),svg("text",{x:p[0],y:p[1]+12,style:"fill:#6b679a;font-weight:600"},"("+r.st[k]+")"))})}
+
+function confetti(){const box=$("confetti");box.textContent="";const col=["#ff9a1f","#5b4bc4","#ff6fa5","#33b679","#ffc531","#5b7df0"];
+ for(let i=0;i<28;i++){const c=el("i");c.style.left=Math.random()*100+"%";c.style.background=col[i%col.length];c.style.animationDuration=(1.6+Math.random()*1.8)+"s";c.style.animationDelay=Math.random()*.8+"s";box.append(c)}}
+
+function finish(){const r=compute(),S=r.S,P=r.P,main=S||P;
+ $("rCode").textContent=who.name+" 님은!";
+ $("rName").textContent=F[main].name+"형 인재";
+ const sub=!S?"아직 모은 카드는 없지만, 상황에서 가장 많이 고른 분야예요!":(S===P?"가장 센 카드도, 마음이 가는 쪽도 같은 분야예요!":"가장 센 카드는 "+F[S].name+" 분야, 마음이 가는 쪽은 "+F[P].name+" 분야예요!");$("rSub").textContent=sub;
+ const tg=$("rTags");tg.textContent="";F[main].tasks.split(", ").forEach(x=>tg.append(el("span","","#"+x)));
+ const useS=!!S,rank=(useS?r.sRank.filter(k=>r.st[k]>0):r.pRank.filter(k=>r.pf[k]>0)).slice(0,3);$("rTopTitle").textContent=useS?"강점 분야 TOP 3":"끌리는 분야 TOP 3";
+ const top=$("rTop");top.textContent="";rank.forEach((k,i)=>{const li=el("li");li.append(el("i","",String(i+1)),el("span","",F[k].name),el("span","",useS?r.st[k]+"점":r.pf[k]+"회"));top.append(li)});
+ const vals=Object.values(rate),avg=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):1;
+ $("rLv").textContent="Lv."+avg;$("rLvName").textContent=F[main].name+"형";$("rLvDesc").textContent=F[main].desc;
+ const pct=Math.round(picked.size/C.length*100);$("rRate").textContent=pct+"%";$("rRateFill").style.width=pct+"%";
+ radar(r);
+ $("rHave").textContent="보유 카드 "+picked.size+"장";
+ const good=C.filter(c=>picked.has(c[0])).sort((a,b)=>rate[b[0]]-rate[a[0]]).slice(0,3),gl=$("rGood");gl.textContent="";
+ if(good.length)good.forEach(c=>gl.append(el("li","",c[3]+" Lv."+rate[c[0]])));else gl.append(el("li","","카드를 모으면 여기에 나와요"));
  const car=$("rCareer");car.textContent="";
  const fields=ORDER.filter(k=>r.cnt[k]).sort((a,b)=>r.st[b]-r.st[a]);
+ const line=k=>byField(k).filter(c=>picked.has(c.id)).sort((a,b)=>rate[b.id]-rate[a.id]).map(c=>c.name+"(Lv."+rate[c.id]+")").join(", ");
  if(!fields.length)car.append(el("dt","","모은 카드"),el("dd","","아직 없어요"));
- fields.forEach(k=>{const cs=byField(k).filter(c=>picked.has(c.id)).sort((a,b)=>rate[b.id]-rate[a.id]);car.append(el("dt","",F[k].name),el("dd","",cs.map(c=>c.name+"(Lv."+rate[c.id]+")").join(", ")))});
- const careerTxt=fields.map(k=>F[k].name+": "+byField(k).filter(c=>picked.has(c.id)).sort((a,b)=>rate[b.id]-rate[a.id]).map(c=>c.name+"(Lv."+rate[c.id]+")").join(", ")).join("\n");
+ fields.forEach(k=>car.append(el("dt","",F[k].name),el("dd","",line(k))));
+ const careerTxt=fields.map(k=>F[k].name+": "+line(k)).join("\n");
  const holTxt=r.hTop.length?r.hTop.map(k=>HOL[k]+"("+k+")").join(" · "):"없음";
  const trackTxt=r.track==="관리"?"사람과 일을 이끄는 리더 쪽":(r.track==="전문"?"한 분야를 깊이 파는 고수 쪽":"리더와 고수 사이에서 고민 중");
- const expTxt=picked.size?picked.size+"장 ("+ORDER.filter(k=>r.cnt[k]).map(k=>F[k].name+" "+r.cnt[k]).join(", ")+")":"없음";
  const info=$("rInfo");info.textContent="";
- [["모은 카드",expTxt],["성장 방향",trackTxt],["성향 유형",holTxt]].forEach(([a,b])=>{info.append(el("dt","",a),el("dd","",b))});
+ [["강점 분야",S?F[S].name+" · "+F[S].tasks:"아직 없어요"],["끌리는 분야",F[P].name+" · "+F[P].tasks],["성장 방향",trackTxt],["성향 유형",holTxt]].forEach(([a,b])=>{info.append(el("dt","",a),el("dd","",b))});
  $("copyMsg").textContent="";
  const exp={};[...picked].forEach(id=>exp[id]=rate[id]);
- payload={name:who.name,dept:who.dept||null,strength_field:S,pref_field:P,strength_scores:r.st,pref_scores:r.pf,experience:exp,holland:r.hTop.join(""),track:r.track,answers:Q.map((q,i)=>ans[i]===null?null:q.o[ans[i]][0])};
+ payload={name:who.name,dept:null,strength_field:S,pref_field:P,strength_scores:r.st,pref_scores:r.pf,experience:exp,holland:r.hTop.join(""),track:r.track,answers:Q.map((q,i)=>ans[i]===null?null:q.o[ans[i]][0])};
  save();
- window._summary="[직무성향 테스트] "+who.name+"\n"+$("rName").textContent+(bd.length?"\n배지: "+bd.join(", "):"")+"\n강점: "+ORDER.map(k=>F[k].name+" "+r.st[k]+"%").join(", ")+"\n성향: "+ORDER.map(k=>F[k].name+" "+r.pf[k]).join(", ")+"\n성장 방향: "+trackTxt+(careerTxt?"\n내 카드 덱\n"+careerTxt:"");
- show("result")}
+ window._summary="[직무성향 테스트] "+who.name+"\n"+F[main].name+"형 인재"+(S&&S!==P?" (끌리는 분야: "+F[P].name+")":"")+"\n강점: "+ORDER.map(k=>F[k].name+" "+r.st[k]+"점").join(", ")+"\n성향: "+ORDER.map(k=>F[k].name+" "+r.pf[k]).join(", ")+"\n성장 방향: "+trackTxt+(careerTxt?"\n내 카드 덱\n"+careerTxt:"");
+ show("result");confetti()}
 
 async function save(){const m=$("saveMsg"),rb=$("retryBtn");rb.classList.add("hidden");
- if(!SUPABASE_URL||!SUPABASE_KEY){m.textContent="저장 설정이 없어서 기록이 저장되지 않았어요. 지금 화면은 미리보기입니다.";return}
- m.textContent="저장하는 중입니다.";
+ if(!SUPABASE_URL||!SUPABASE_KEY){m.textContent="미리보기라서 기록이 저장되지 않았어요.";return}
+ m.textContent="저장하는 중…";
  try{const res=await fetch(SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/"+TABLE,{method:"POST",headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify(payload)});
   if(!res.ok)throw new Error(res.status);m.textContent=who.name+" 님의 기록을 저장했어요."}
- catch(e){m.textContent="저장하지 못했어요. 인터넷 연결을 확인한 뒤 다시 저장하기를 눌러 주세요. 계속 안 되면 결과를 복사해 담당자에게 보내 주세요.";rb.classList.remove("hidden")}}
+ catch(e){m.textContent="저장하지 못했어요. 인터넷 연결을 확인하고 다시 저장하기를 눌러 주세요.";rb.classList.remove("hidden")}}
 
 $("who").addEventListener("submit",e=>{e.preventDefault();const n=$("fName").value.trim();
  if(!n){$("whoMsg").textContent="이름을 입력해 주세요.";$("fName").focus();return}
@@ -395,7 +475,7 @@ $("skillBack").addEventListener("click",()=>{renderExp();show("exp")});
 $("skillNext").addEventListener("click",beginQuiz);
 $("backBtn").addEventListener("click",()=>{if(idx>0){idx--;renderQ()}else if(picked.size){renderSkill();show("skill")}else{renderExp();show("exp")}});
 $("retryBtn").addEventListener("click",save);$("againBtn").addEventListener("click",()=>show("start"));
-$("copyBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(window._summary);$("copyMsg").textContent="복사했습니다. 메신저에 붙여 넣어 보세요."}catch(e){$("copyMsg").textContent="복사가 막혀 있습니다. 화면을 직접 선택해 복사해 주세요."}});
+$("copyBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(window._summary);$("copyMsg").textContent="복사했어요!"}catch(e){$("copyMsg").textContent="복사가 막혀 있어요. 화면을 직접 선택해 복사해 주세요."}});
 document.addEventListener("keydown",e=>{if($("quiz").classList.contains("hidden")||e.target.tagName==="INPUT")return;const n=parseInt(e.key,10);if(n>=1&&n<=order[idx].length)pick(order[idx][n-1])});
 </script>
 </body>
